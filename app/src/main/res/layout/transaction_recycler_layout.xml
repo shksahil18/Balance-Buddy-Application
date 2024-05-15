@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/transactionlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10sp"
+        android:layout_marginTop="5sp"
+        android:layout_marginEnd="10sp"
+        android:layout_marginBottom="5sp"
+        app:cardCornerRadius="10sp"
+        app:cardElevation="5sp">
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10sp"
+        android:weightSum="3">
+
+        <ImageView
+            android:id="@+id/remind"
+            android:src="@drawable/more"
+             android:visibility="gone"
+            android:layout_alignParentRight="true"
+            android:layout_margin="10sp"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"/>
+
+        <LinearLayout
+            android:id="@+id/LL"
+            android:layout_weight="1"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textview1"
+                android:text="TDate"
+                android:layout_marginBottom="8sp"
+                android:textSize="14sp"
+                android:fontFamily="@font/product_sans_regular"
+                android:textColor="#000"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/party_name"
+                android:text="Party Name (BillNo)"
+                android:fontFamily="@font/product_sans_regular"
+                android:textSize="14sp"
+                android:textColor="#000"
+                android:layout_marginBottom="8sp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <de.hdodenhof.circleimageview.CircleImageView
+                android:id="@+id/bill_img"
+                android:layout_width="30sp"
+                android:layout_below="@+id/textview2"
+                android:layout_height="30sp"
+                android:layout_marginBottom="8sp"
+                android:src="@drawable/ic_add_image"
+                app:civ_border_color="#FF000000"
+                app:civ_border_width="0dp" />
+
+        </LinearLayout>
+
+
+        <LinearLayout
+            android:id="@+id/Ll2"
+            android:layout_weight="1"
+            android:layout_toRightOf="@+id/LL"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/textview3"
+                android:text="Purchase"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:textColor="@color/green"
+                android:textStyle="bold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_toRightOf="@+id/Ll2"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+
+            <TextView
+                android:id="@+id/textview4"
+                android:text="Payment"
+                android:textSize="14sp"
+                android:layout_weight="1"
+                android:gravity="center_vertical|right"
+                android:textStyle="bold"
+                android:textColor="@color/red"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+
+</androidx.cardview.widget.CardView>
+
+</RelativeLayout>

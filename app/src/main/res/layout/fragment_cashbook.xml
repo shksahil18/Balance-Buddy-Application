@@ -1,0 +1,350 @@
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_background"
+    tools:context="com.example.khatabuddy.fragments.CashbookFragment">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"/>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/cashcardview"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_margin="10sp"
+        app:cardCornerRadius="5sp"
+        app:cardElevation="3sp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:id="@+id/amoutLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10sp"
+                android:weightSum="2">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/cashInAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0.00"
+                        android:textColor="@color/green"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/CashITAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/cashInAmount"
+                        android:fontFamily="@font/product_sans_bold"
+                        android:gravity="center"
+                        android:text="Cash In" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/cashOutAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0.00"
+                        android:textColor="@color/red"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/CashOTAmount"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/cashOutAmount"
+                        android:fontFamily="@font/product_sans_bold"
+                        android:gravity="center"
+                        android:text="Cash Out" />
+
+                </RelativeLayout>
+
+        </LinearLayout>
+
+            <View
+                android:id="@+id/seperator"
+                android:layout_width="match_parent"
+                android:layout_height="1sp"
+                android:layout_below="@+id/amoutLayout"
+                android:background="@color/primarylight" />
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/seperator"
+                    android:padding="10sp">
+
+                    <TextView
+                        android:id="@+id/reportText"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="Report"
+                        android:textColor="@color/primary"
+                        android:textSize="18sp"
+                        android:textStyle="bold" />
+
+                    <ImageView
+                        android:id="@+id/reportImage"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:layout_centerVertical="true"
+                        android:src="@drawable/ic_right" />
+
+                </RelativeLayout>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+    <RelativeLayout
+        android:id="@+id/searchlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/cashcardview"
+        android:layout_marginBottom="10sp"
+        android:layout_centerHorizontal="true">
+
+
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/searchTextLayout"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="Search Name, Phone"
+            android:layout_alignParentStart="true"
+            android:layout_toLeftOf="@+id/filter">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/searchItem"
+                android:layout_width="match_parent"
+                android:inputType="text"
+                android:maxLength="20"
+                android:visibility="gone"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+
+        <ImageView
+            android:id="@+id/filter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10sp"
+            android:layout_marginTop="20sp"
+            android:layout_marginEnd="10sp"
+            android:visibility="gone"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/pdf"
+            android:src="@drawable/ic_filter" />
+
+        <ImageView
+            android:id="@+id/pdf"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_marginStart="10sp"
+            android:layout_marginTop="20sp"
+            android:layout_centerVertical="true"
+            android:visibility="gone"
+            android:layout_marginEnd="10sp"
+            android:src="@drawable/ic_pdf" />
+
+    </RelativeLayout>
+
+<!--       <LinearLayout-->
+<!--           android:layout_below="@+id/cashcardview"-->
+<!--           android:id="@+id/CashLayout"-->
+<!--           android:layout_width="match_parent"-->
+<!--           android:layout_height="wrap_content"-->
+<!--           android:orientation="vertical">-->
+<!--           -->
+<!--           <LinearLayout-->
+<!--               android:weightSum="2"-->
+<!--               android:layout_marginStart="20sp"-->
+<!--               android:layout_marginEnd="20sp"-->
+<!--               android:layout_marginTop="5sp"-->
+<!--               android:layout_marginBottom="5sp"-->
+<!--               android:layout_width="match_parent"-->
+<!--               android:layout_height="wrap_content">-->
+
+<!--               <TextView-->
+<!--                   android:layout_weight="1"-->
+<!--                   android:id="@+id/CashOTAmount"-->
+<!--                   android:layout_width="match_parent"-->
+<!--                   android:layout_height="match_parent"-->
+<!--                   android:text="Cash Out Amount :"-->
+<!--                   android:textStyle="bold"-->
+<!--                   android:textColor="@color/red"-->
+<!--                   android:fontFamily="@font/product_sans_bold"-->
+<!--                   android:textSize="18sp"/>-->
+
+<!--               <TextView-->
+<!--                   android:layout_weight="1"-->
+<!--                   android:id="@+id/CashITAmount"-->
+<!--                   android:layout_width="match_parent"-->
+<!--                   android:layout_height="match_parent"-->
+<!--                   android:text="Cash In Amount :"-->
+<!--                   android:textStyle="bold"-->
+<!--                   android:textColor="@color/green"-->
+<!--                   android:fontFamily="@font/product_sans_bold"-->
+<!--                   android:textSize="18sp"/>-->
+
+<!--           </LinearLayout>-->
+<!--        -->
+<!--       </LinearLayout>-->
+
+
+       <LinearLayout
+           android:id="@+id/Linear"
+           android:layout_below="@+id/searchlayout"
+           android:orientation="horizontal"
+           android:layout_width="match_parent"
+           android:layout_height="wrap_content"
+           android:layout_marginStart="20sp"
+           android:layout_marginEnd="20sp"
+           android:layout_marginTop="5sp"
+           android:layout_marginBottom="5sp"
+           android:weightSum="3"
+           >
+           <LinearLayout
+               android:id="@+id/mainll"
+               android:layout_width="wrap_content"
+               android:layout_weight="1"
+               android:layout_marginEnd="10sp"
+               android:layout_height="wrap_content">
+
+               <TextView
+                   android:id="@+id/notes"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:text="NOTES"
+                   android:textStyle="bold"
+                   android:textColor="#000"/>
+
+           </LinearLayout>
+
+           <LinearLayout
+               android:id="@+id/l2"
+               android:layout_toRightOf="@id/mainll"
+               android:layout_width="wrap_content"
+               android:layout_weight="1"
+               android:layout_height="wrap_content">
+
+               <TextView
+                   android:id="@+id/CashOut"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:text="CASH OUT"
+                   android:gravity="right"
+                   android:textColor="@color/red"
+                   android:textStyle="bold"/>
+
+           </LinearLayout>
+
+           <LinearLayout
+               android:layout_toRightOf="@id/l2"
+               android:layout_width="wrap_content"
+               android:layout_weight="1"
+               android:layout_height="wrap_content">
+
+               <TextView
+                   android:id="@+id/CashIn"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content"
+                   android:text="CASH IN "
+                   android:textStyle="bold"
+                   android:textColor="@color/green"
+                   android:gravity="right"/>
+           </LinearLayout>
+
+
+             </LinearLayout>
+
+
+        <RelativeLayout
+               android:layout_width="match_parent"
+               android:layout_height="match_parent"
+               android:layout_below="@+id/Linear"
+            android:layout_above="@+id/LinearL">
+
+             <androidx.swiperefreshlayout.widget.SwipeRefreshLayout
+                   xmlns:android="http://schemas.android.com/apk/res/android"
+                   android:id="@+id/swiperefresh"
+                   android:layout_width="match_parent"
+                   android:layout_height="wrap_content">
+
+                 <androidx.recyclerview.widget.RecyclerView
+                   android:id="@+id/cashbook_recyclerView"
+                   android:layout_width="match_parent"
+                   android:layout_height="match_parent"
+
+                   />
+
+   </androidx.swiperefreshlayout.widget.SwipeRefreshLayout>
+
+        </RelativeLayout>
+    <LinearLayout
+        android:id="@+id/LinearL"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:layout_below="@+id/cashbook_recyclerView"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:weightSum="2"
+        tools:ignore="NotSibling">
+
+        <Button
+            android:id="@+id/Cash_In"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CASH IN "
+            android:textColor="#000"
+            android:backgroundTint="#BFFB79"
+            android:layout_weight="1"
+            android:layout_marginStart="5sp"
+            android:layout_marginEnd="5sp"/>
+
+        <Button
+            android:id="@+id/Cash_Out"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="CASH OUT"
+            android:textColor="#000"
+            android:backgroundTint="#FB2727"
+            android:layout_weight="1"
+            android:layout_marginStart="5sp"
+            android:layout_marginEnd="5sp"/>
+    </LinearLayout>
+</RelativeLayout>

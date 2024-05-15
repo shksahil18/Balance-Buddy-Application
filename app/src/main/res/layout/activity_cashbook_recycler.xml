@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Cashbook_Recycler_Activity">
+
+    <RelativeLayout
+        android:id="@+id/main3"
+        android:layout_width="match_parent"
+        android:layout_height="55sp"
+        android:background="#03A9F4">
+
+        <ImageView
+            android:id="@+id/back3"
+            android:layout_width="40sp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10sp"
+            android:src="@drawable/ic_arrow_back_24" />
+
+        <ImageView
+            android:id="@+id/search3"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10sp"
+            android:layout_centerVertical="true"
+            android:layout_alignParentRight="true"
+            android:src="@drawable/search"
+            app:tint="@color/white" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/product_sans_bold"
+            android:text="Cashbook"
+            android:textColor="#fff"
+            android:textSize="20sp"/>
+    </RelativeLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/RecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@+id/Add_Cashbook"
+        android:layout_below="@+id/main3" />
+
+
+
+    <Button
+        android:id="@+id/Add_Cashbook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginStart="5sp"
+        android:layout_marginEnd="5sp"
+        android:backgroundTint="#000"
+        android:text="ADD CASHBOOK"
+        android:textColor="#F6F4F4" />
+
+</RelativeLayout>

@@ -1,0 +1,68 @@
+<resources>
+    <string name="app_name">ખાતાવહી</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+
+    <string name="enterammount"> રકમ દાખલ કરો </string>
+    <string name="transactiontype"> વ્યવહારનો પ્રકાર </string>
+    <string name="debit">ઉધાર</string>
+    <string name="credit">જમા</string>
+    <string name="entertransactionnotes">ટ્રાન્ઝેક્શન નોંધો દાખલ કરો</string>
+    <string name="enterbillno">બિલ નંબર દાખલ કરો</string>
+    <string name="selectimage">છબી પસંદ કરો</string>
+    <string name="previewimage">પૂર્વાવલોકન છબી</string>
+    <string name="entertransactiondate">વ્યવહારની તારીખ દાખલ કરો</string>
+    <string name="entercompanyid">કંપની આઈડી દાખલ કરો</string>
+    <string name="submit">સબમિટ કરો</string>
+    <string name="view">જુઓ</string>
+
+
+    <string name="enterpartyname">પાર્ટીનું નામ દાખલ કરો</string>
+    <string name="enterpartymobileno">પાર્ટી મોબાઈલ નંબર દાખલ કરો</string>
+    <string name="enteremail">ઈમેલ દાખલ કરો</string>
+    <string name="enteraddress">સરનામું દાખલ કરો</string>
+    <string name="partytype">પાર્ટીનો પ્રકાર</string>
+    <string name="customer">ગ્રાહક</string>
+    <string name="supplier">સપ્લાયર</string>
+    <string name="enterpartygovernmentid">પાર્ટી સરકારી આઈડી દાખલ કરો</string>
+    <string name="submit1">સબમિટ કરો</string>
+    <string name="view1">જુઓ</string>
+
+
+    <string name="enterpartyid">પાર્ટી આઈડી દાખલ કરો</string>
+    <string name="enteramount">રકમ દાખલ કરો</string>
+    <string name="transactiontype2">વ્યવહાર પ્રકાર</string>
+    <string name="debit2">ઉધાર</string>
+    <string name="credit2">જમા</string>
+    <string name="entertransactionnotes2">ટ્રાન્ઝેક્શન નોંધો દાખલ કરો</string>
+    <string name="enterbillno2">બિલ નંબર દાખલ કરો</string>
+    <string name="selectimage2">છબી પસંદ કરો</string>
+    <string name="previewimage2">પૂર્વાવલોકન છબી</string>
+    <string name="entertransactiondate2">વ્યવહારની તારીખ દાખલ કરો</string>
+    <string name="entercompanyid2">કંપની આઈડી દાખલ કરો</string>
+    <string name="submit2">સબમિટ કરો</string>
+    <string name="view2">જુઓ</string>
+
+
+    <string name="entercompanyname">કંપનીનું નામ દાખલ કરો</string>
+    <string name="entercompanymobileno">કંપનીનો મોબાઈલ નંબર દાખલ કરો</string>
+    <string name="enteremail1">ઈમેલ દાખલ કરો</string>
+    <string name="enteraddress1">સરનામું દાખલ કરો</string>
+    <string name="isdefault">is_Default</string>
+    <string name="selectimage1">છબી પસંદ કરો</string>
+    <string name="previewimag1">ૂર્વાવલોકન છબી</string>
+    <string name="submit3">સબમિટ કરો</string>
+    <string name="view3">જુઓ</string>
+
+</resources>

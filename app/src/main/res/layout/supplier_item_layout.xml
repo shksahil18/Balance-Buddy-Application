@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/supplierlayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10sp"
+        android:layout_marginTop="5sp"
+        android:layout_marginEnd="10sp"
+        android:layout_marginBottom="5sp"
+        app:cardCornerRadius="10sp"
+        app:cardElevation="5sp">
+
+        <RelativeLayout
+
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <ImageView
+                android:id="@+id/remind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="10sp"
+                android:layout_marginEnd="10sp"
+                android:layout_marginBottom="10sp"
+                android:rotation="90"
+                android:src="@drawable/ic_more"/>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_toLeftOf="@+id/remind"
+                android:orientation="horizontal"
+                android:layout_marginTop="5sp"
+                android:layout_marginBottom="5sp"
+                android:layout_marginStart="5sp"
+                android:weightSum="2">
+
+            <RelativeLayout
+                android:id="@+id/LinearLayout1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1">
+
+
+                <TextView
+                    android:id="@+id/supplier_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10sp"
+                    android:layout_marginEnd="10sp"
+                    android:text="Supplier Name"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:textColor="#000"/>
+
+                <TextView
+                    android:id="@+id/entrycount"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10sp"
+                    android:layout_marginTop="5sp"
+                    android:layout_marginEnd="10sp"
+                    android:paddingStart="10sp"
+                    android:paddingEnd="10sp"
+                    android:paddingTop="2sp"
+                    android:paddingBottom="2sp"
+                    android:text="Entry Count"
+                    android:background="@drawable/rounded"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:layout_below="@+id/supplier_name"
+                    android:textSize="12sp"
+                    android:textColor="#000"/>
+            </RelativeLayout>
+
+                <RelativeLayout
+                    android:id="@+id/LL2"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="right"
+                    android:layout_gravity="center_vertical"
+                    android:layout_weight="1">
+
+                <TextView
+                    android:id="@+id/amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="Amount"
+                    android:layout_marginStart="10sp"
+                    android:layout_marginEnd="10sp"
+                    android:textSize="20sp"
+                    android:gravity="right"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:textColor="#000"/>
+
+                <TextView
+                    android:id="@+id/status"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10sp"
+                    android:layout_marginEnd="10sp"
+                    android:text="Status"
+                    android:gravity="right"
+                    android:layout_below="@id/amount"
+                    android:textSize="12sp"
+                    android:textColor="#000"/>
+
+            </RelativeLayout>
+
+            </LinearLayout>
+
+        </RelativeLayout>
+
+    </androidx.cardview.widget.CardView>
+
+
+</RelativeLayout>

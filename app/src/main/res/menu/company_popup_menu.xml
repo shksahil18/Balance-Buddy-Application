@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/setActive"
+        android:title="Set Active"
+        android:icon="@drawable/more"/>
+    <item
+        android:id="@+id/editCompany"
+        android:title="Edit"
+        android:icon="@drawable/more"/>
+
+    <item
+        android:id="@+id/deleteCompany"
+        android:title="Delete"
+        android:icon="@drawable/more"/>
+
+</menu>

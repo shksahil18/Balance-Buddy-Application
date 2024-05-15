@@ -1,0 +1,69 @@
+<resources>
+    <string name="app_name">ख़ातबूक</string>
+    <string name="title_activity_main">MainActivity</string>
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+    <string name="nav_header_title">Android Studio</string>
+    <string name="nav_header_subtitle">android.studio@android.com</string>
+    <string name="nav_header_desc">Navigation header</string>
+    <string name="action_settings">Settings</string>
+
+    <string name="menu_home">Home</string>
+    <string name="menu_gallery">Gallery</string>
+    <string name="menu_slideshow">Slideshow</string>
+    <string name="open">Open</string>
+    <string name="close">Close</string>
+
+    <string name="enterammount">राशि डालें</string>
+    <string name="transactiontype">सौदे का प्रकार</string>
+    <string name="debit">खर्चे में लिखना</string>
+    <string name="credit">लेन-देन क्रेडिट</string>
+    <string name="entertransactionnotes">लेन-देन नोट दर्ज करें</string>
+    <string name="enterbillno">बिल नंबर दर्ज करें</string>
+    <string name="selectimage">छवि चुने</string>
+    <string name="previewimage">छवि का पूर्वावलोकन करें</string>
+    <string name="entertransactiondate">लेन-देन दिनांक दर्ज करें</string>
+    <string name="entercompanyid">कंपनी आईडी दर्ज करें</string>
+    <string name="submit">जमा करना</string>
+    <string name="view">देखना</string>
+
+    <string name="enterpartyname">पार्टी का नाम दर्ज करें</string>
+    <string name="enterpartymobileno">पार्टी का मोबाइल नंबर दर्ज करें</string>
+    <string name="enteremail">ईमेल दर्ज करें</string>
+    <string name="enteraddress">पता दर्ज करें</string>
+    <string name="partytype">पार्टी का प्रकार</string>
+    <string name="customer">ग्राहक</string>
+    <string name="supplier">देने वाला</string>
+    <string name="enterpartygovernmentid">पार्टी सरकार आईडी दर्ज करें</string>
+    <string name="submit1">जमा करना</string>
+    <string name="view1">देखना</string>
+
+
+    <string name="enterpartyid">पार्टी आईडी दर्ज करें</string>
+    <string name="enteramount">राशि डालें</string>
+    <string name="transactiontype2">सौदे का प्रकार</string>
+    <string name="debit2">खर्चे में लिखना</string>
+    <string name="credit2">लेन-देन क्रेडिट</string>
+    <string name="entertransactionnotes2">लेन-देन नोट दर्ज करें</string>
+    <string name="enterbillno2">बिल नंबर दर्ज करें</string>
+    <string name="selectimage2">छवि चुने</string>
+    <string name="previewimage2">छवि का पूर्वावलोकन करें</string>
+    <string name="entertransactiondate2">लेन-देन दिनांक दर्ज करें</string>
+    <string name="entercompanyid2">कंपनी आईडी दर्ज करें</string>
+    <string name="submit2">जमा करना</string>
+    <string name="view2">देखना</string>
+
+
+    <string name="entercompanyname">कंपनी का नाम दर्ज करें</string>
+    <string name="entercompanymobileno">कंपनी का मोबाइल नंबर दर्ज करें</string>
+    <string name="enteremail1">ईमेल दर्ज करें</string>
+    <string name="enteraddress1">पता दर्ज करें</string>
+    <string name="isdefault">is_Default</string>
+    <string name="selectimage1">छवि चुने</string>
+    <string name="previewimag1">छवि का पूर्वावलोकन करें</string>
+    <string name="submit3">जमा करना</string>
+    <string name="view3">देखना</string>
+
+
+
+</resources>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <RelativeLayout
+            android:id="@+id/top"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="10sp"
+            android:layout_toLeftOf="@+id/edit_layout">
+
+            <TextView
+                android:id="@+id/file_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="15sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="15sp"
+                android:text="File Name"
+                android:fontFamily="@font/product_sans_regular"
+                android:textColor="#FF2A424A" />
+        </RelativeLayout>
+
+        <LinearLayout
+            android:id="@+id/edit_layout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_alignParentRight="true"
+            android:layout_centerVertical="true"
+            android:layout_marginRight="10sp"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/restore"
+                android:layout_width="30sp"
+                android:layout_height="30sp"
+                android:layout_margin="10sp"
+                app:tint="@color/black"
+                android:src="@drawable/ic_restore" />
+
+            <ImageView
+                android:id="@+id/delete"
+                android:layout_width="30sp"
+                android:layout_height="30sp"
+                android:layout_margin="10sp"
+                android:src="@drawable/ic_delete" />
+        </LinearLayout>
+    </RelativeLayout>
+
+</RelativeLayout>

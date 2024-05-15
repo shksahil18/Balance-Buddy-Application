@@ -1,0 +1,293 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Cashbook_Activity"
+    >
+
+    <RelativeLayout
+        android:id="@+id/main3"
+        android:layout_width="match_parent"
+        android:layout_height="55sp"
+        android:visibility="gone"
+        android:background="#03A9F4">
+
+        <ImageView
+            android:id="@+id/back3"
+            android:layout_width="40sp"
+            android:layout_height="match_parent"
+            android:layout_marginStart="10sp"
+            android:src="@drawable/ic_arrow_back_24" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/product_sans_bold"
+            android:text="Cashbook Form"
+            android:textColor="#fff"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_above="@+id/bottom"
+        android:layout_below="@+id/main3"
+        tools:ignore="NotSibling">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/camount"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp"
+                android:hint="@string/enterammount">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/Et_CAmount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:inputType="number"
+                    android:maxLength="6" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <RelativeLayout
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp"
+                android:orientation="horizontal"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/TransactionType"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:fontFamily="@font/product_sans_bold"
+                    android:text="@string/transactiontype"
+                    android:textColor="#000"
+                    android:textSize="15sp"
+                    android:textStyle="normal" />
+
+                <RadioGroup
+                    android:id="@+id/Rg_CTransaction"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@+id/TransactionType"
+                    android:orientation="horizontal"
+                    android:weightSum="2">
+
+
+                    <RadioButton
+                        android:id="@+id/debit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="4sp"
+                        android:layout_marginRight="2sp"
+                        android:layout_weight="1"
+                        android:checked="true"
+                        android:fontFamily="@font/product_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/debit" />
+
+                    <RadioButton
+                        android:id="@+id/credit"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="center"
+                        android:layout_marginStart="4sp"
+                        android:layout_marginRight="2sp"
+                        android:layout_weight="1"
+                        android:fontFamily="@font/product_sans_regular"
+                        android:gravity="center"
+                        android:text="@string/credit" />
+
+                </RadioGroup>
+            </RelativeLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/ctnotes"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp"
+                android:hint="@string/entertransactionnotes">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/Et_CT_Notes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/product_sans_regular"
+                    tools:ignore="DuplicateIds" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/cbillno"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp"
+                android:hint="@string/enterbillno">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/Et_CBill_No"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/product_sans_regular"
+                    android:inputType="numberDecimal"
+                    android:maxLength="4" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+
+            <RelativeLayout
+                android:id="@+id/image_url"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_above="@+id/bottom"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp">
+
+                <RelativeLayout
+                    android:id="@+id/image_preview_url"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content">
+
+                    <ImageView
+                        android:id="@+id/preview_img"
+                        android:layout_width="150sp"
+                        android:layout_height="150sp"
+                        android:src="@drawable/ic_add_image" />
+
+                    <ImageView
+                        android:id="@+id/clear_img"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_toRightOf="@+id/preview_img"
+                        android:padding="5sp"
+                        android:src="@drawable/ic_clear" />
+                </RelativeLayout>
+
+                <Button
+                    android:id="@+id/pick_img"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/image_preview_url"
+                    android:layout_marginTop="5sp"
+                    android:layout_marginEnd="5sp"
+                    android:fontFamily="@font/product_sans_bold"
+                    android:text="@string/selectimage" />
+
+                <Button
+                    android:id="@+id/get_img"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_below="@+id/image_preview_url"
+                    android:layout_marginStart="5sp"
+                    android:layout_marginTop="5sp"
+                    android:layout_toRightOf="@id/pick_img"
+                    android:fontFamily="@font/product_sans_bold"
+                    android:text="@string/previewimage"
+                    android:visibility="gone" />
+
+            </RelativeLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tdate"
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10sp"
+                android:layout_marginTop="5sp"
+                android:layout_marginEnd="10sp"
+                android:hint="@string/entertransactiondate">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/Et_CTDate"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="false"
+                    android:drawableEnd="@drawable/ic_baseline_calendar_today_20"
+                    android:focusable="false"
+                    android:fontFamily="@font/product_sans_regular" />
+
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!--        <com.google.android.material.textfield.TextInputLayout-->
+            <!--            android:id="@+id/cid"-->
+            <!--            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"-->
+            <!--            android:layout_width="match_parent"-->
+            <!--            android:layout_height="wrap_content"-->
+            <!--            android:layout_marginTop="5sp"-->
+            <!--            android:layout_marginEnd="10sp"-->
+            <!--            android:layout_marginStart="10sp"-->
+            <!--            android:hint="@string/entercompanyid">-->
+            <!--            <com.google.android.material.textfield.TextInputEditText-->
+            <!--                android:id="@+id/Et_Company_Id"-->
+            <!--                android:inputType="number"-->
+            <!--                android:maxLength="6"-->
+            <!--                android:fontFamily="@font/product_sans_regular"-->
+            <!--                android:layout_width="match_parent"-->
+            <!--                android:layout_height="wrap_content" />-->
+
+            <!--        </com.google.android.material.textfield.TextInputLayout>-->
+
+
+        </LinearLayout>
+    </ScrollView>
+
+    <LinearLayout
+        android:id="@+id/bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/SUBMIT"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10sp"
+            android:layout_marginEnd="5sp"
+            android:layout_weight="1"
+            android:backgroundTint="#000"
+            android:text="SUBMIT"
+            android:textColor="#F6F4F4" />
+
+        <Button
+            android:id="@+id/VIEW"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_weight="1"
+            android:backgroundTint="#000"
+            android:visibility="gone"
+            android:text="VIEW"
+            android:textColor="#F6F4F4" />
+    </LinearLayout>
+</RelativeLayout>

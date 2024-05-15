@@ -1,0 +1,389 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_background"
+    tools:context="com.example.khatabuddy.Customer_Data_Activity">
+
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/primary"/>
+
+
+    <RelativeLayout
+        android:id="@+id/date_section"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10sp"
+        android:layout_marginTop="10sp"
+        android:layout_marginEnd="10sp">
+
+        <androidx.appcompat.widget.AppCompatSpinner
+            android:id="@+id/spinner_date_selection"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toLeftOf="@+id/start_date"
+            android:layout_marginEnd="10sp"
+            />
+
+
+
+        <TextView
+            android:id="@+id/start_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_calender"
+            android:layout_centerVertical="true"
+            android:gravity="center_vertical"
+            android:drawablePadding="10sp"
+            android:layout_toLeftOf="@+id/to"
+            android:textColor="@color/white"
+            android:text="01-05-2024"/>
+
+        <TextView
+            android:id="@+id/to"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5sp"
+            android:layout_marginEnd="5sp"
+            android:layout_centerVertical="true"
+            android:layout_toLeftOf="@+id/end_date"
+            android:textColor="@color/white"
+            android:gravity="center_vertical"
+            android:text="to"/>
+        <TextView
+            android:id="@+id/end_date"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:drawableStart="@drawable/ic_calender"
+            android:layout_alignParentRight="true"
+            android:drawablePadding="10sp"
+            android:gravity="center_vertical"
+            android:layout_centerVertical="true"
+            android:textColor="@color/white"
+            android:text="01-05-2024"/>
+    </RelativeLayout>
+
+    <RelativeLayout
+        android:id="@+id/main2"
+        android:background="#03A9F4"
+        android:layout_width="match_parent"
+        android:visibility="gone"
+        android:layout_height="55sp">
+
+        <ImageView
+            android:id="@+id/back2"
+            android:src="@drawable/ic_arrow_back_24"
+            android:layout_width="40sp"
+            android:layout_marginStart="10sp"
+            android:layout_height="match_parent"/>
+
+        <ImageView
+            android:id="@+id/search2"
+            android:src="@drawable/search"
+            android:layout_alignParentRight="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10sp"
+            android:layout_centerVertical="true"
+            app:tint="@color/white"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/product_sans_bold"
+            android:text="Customer Form"
+            android:textColor="#fff"
+            android:textSize="20sp" />
+    </RelativeLayout>
+
+    <androidx.cardview.widget.CardView
+        android:id="@+id/customerCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/date_section"
+        android:layout_margin="10sp"
+        app:cardCornerRadius="5sp"
+        app:cardElevation="3sp">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <LinearLayout
+                android:id="@+id/amoutLayout"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:padding="10sp"
+                android:weightSum="2">
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/creditAmt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0.00"
+                        android:textColor="@color/green"
+                        android:textStyle="bold"
+                        android:textSize="18sp" />
+
+                    <TextView
+                        android:id="@+id/creditStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/creditAmt"
+                        android:fontFamily="@font/product_sans_bold"
+                        android:gravity="center"
+                        android:text="You will get" />
+
+                </RelativeLayout>
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1">
+
+                    <TextView
+                        android:id="@+id/debitAmt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:text="0.00"
+                        android:textColor="@color/red"
+                        android:textStyle="bold"
+                        android:textSize="18sp"/>
+
+                    <TextView
+                        android:id="@+id/debitStatus"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/debitAmt"
+                        android:fontFamily="@font/product_sans_bold"
+                        android:gravity="center"
+                        android:text="You will give" />
+
+                </RelativeLayout>
+
+            </LinearLayout>
+
+            <View
+                android:id="@+id/seperator"
+                android:layout_width="match_parent"
+                android:layout_height="1sp"
+                android:layout_below="@+id/amoutLayout"
+                android:background="@color/primarylight" />
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/seperator"
+                android:padding="10sp">
+
+                <TextView
+                    android:id="@+id/diff_amount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:text="0.00"
+                    android:textColor="@color/primary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+            </RelativeLayout>
+        </RelativeLayout>
+    </androidx.cardview.widget.CardView>
+
+<!--    <LinearLayout-->
+<!--        android:id="@+id/amoutLayout"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:layout_below="@+id/main2"-->
+<!--        android:orientation="horizontal"-->
+<!--        android:padding="10sp"-->
+<!--        android:weightSum="2">-->
+
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_weight="1">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/creditAmt"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:gravity="center"-->
+<!--                android:text="0.00"-->
+<!--                android:textColor="@color/green"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textSize="18sp" />-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/creditStatus"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_below="@+id/creditAmt"-->
+<!--                android:fontFamily="@font/product_sans_bold"-->
+<!--                android:gravity="center"-->
+<!--                android:text="You will get" />-->
+
+<!--        </RelativeLayout>-->
+
+<!--        <RelativeLayout-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_weight="1">-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/debitAmt"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:gravity="center"-->
+<!--                android:text="0.00"-->
+<!--                android:textColor="@color/red"-->
+<!--                android:textStyle="bold"-->
+<!--                android:textSize="18sp"/>-->
+
+<!--            <TextView-->
+<!--                android:id="@+id/debitStatus"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content"-->
+<!--                android:layout_below="@+id/debitAmt"-->
+<!--                android:fontFamily="@font/product_sans_bold"-->
+<!--                android:gravity="center"-->
+<!--                android:text="You will give" />-->
+
+<!--        </RelativeLayout>-->
+
+<!--    </LinearLayout>-->
+
+
+    <LinearLayout
+        android:id="@+id/Linear1"
+        android:layout_below="@id/customerCardView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20sp"
+        android:layout_marginEnd="20sp"
+        android:layout_marginTop="5sp"
+        android:layout_marginBottom="5sp"
+        android:weightSum="3">
+        <LinearLayout
+            android:id="@+id/mainll"
+            android:layout_below="@id/main2"
+            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginEnd="10sp"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/entry"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="ENTRY "
+                android:textStyle="bold"
+                android:textColor="#000"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/l2"
+            android:layout_below="@id/main2"
+            android:layout_toRightOf="@id/mainll"
+            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/You_Got"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="YOU GOT"
+                android:gravity="right"
+                android:textColor="@color/green"
+                android:textStyle="bold"/>
+
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_below="@id/main2"
+            android:layout_toRightOf="@id/l2"
+            android:layout_width="wrap_content"
+            android:layout_weight="1"
+            android:layout_height="wrap_content">
+
+            <TextView
+                android:id="@+id/You_Give"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="YOU GIVE"
+                android:textStyle="bold"
+                android:textColor="@color/red"
+                android:gravity="right"/>
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/RecyclerView"
+        android:layout_below="@+id/Linear1"
+        android:layout_above="@+id/pdf"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+<!--    <LinearLayout-->
+<!--        android:id="@+id/LL1"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:weightSum="2"-->
+<!--        android:layout_alignParentBottom="true"-->
+<!--        android:gravity="center"-->
+<!--        android:layout_gravity="center"-->
+<!--        android:orientation="horizontal">-->
+
+<!--        <Button-->
+<!--            android:id="@+id/Cash_In"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="You Got"-->
+<!--            android:textColor="#000"-->
+<!--            android:backgroundTint="#BFFB79"-->
+<!--            android:layout_weight="1"-->
+<!--            android:layout_marginStart="5sp"-->
+<!--            android:layout_marginEnd="5sp"/>-->
+
+<!--        <Button-->
+<!--            android:id="@+id/Cash_Out"-->
+<!--            android:layout_width="wrap_content"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:text="You Give"-->
+<!--            android:textColor="#000"-->
+<!--            android:backgroundTint="#FB2727"-->
+<!--            android:layout_weight="1"-->
+<!--            android:layout_marginStart="5sp"-->
+<!--            android:layout_marginEnd="5sp"/>-->
+
+<!--    </LinearLayout>-->
+
+    <Button
+        android:id="@+id/pdf"
+        android:text="PDF"
+        android:visibility="gone"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentRight="true"
+        android:layout_centerVertical="true"
+        android:layout_marginEnd="5sp"/>
+</RelativeLayout>

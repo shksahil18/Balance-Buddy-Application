@@ -1,0 +1,122 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.GET_ACCOUNTS" />
+    <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
+
+    <application
+        android:name=".ApplicationClass"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/activity_theme"
+        tools:targetApi="31">
+        <activity
+            android:name="com.example.khatabuddy.Cashbook_Data_Activity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.khatabuddy.Supplier_Data_Activity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.khatabuddy.Customer_Data_Activity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.khatabuddy.Settings_Activity"
+            android:exported="false" />
+        <activity
+            android:name="com.example.khatabuddy.BackUp_Activity"
+            android:exported="false"
+            android:theme="@style/activity_theme" /> <!-- <activity -->
+        <!-- android:name=".Navigation_drawer" -->
+        <!-- android:exported="false" -->
+        <!-- android:label="@string/title_activity_navigation_drawer" -->
+        <!-- android:theme="@style/Theme.Demo_Company.NoActionBar" /> -->
+        <activity
+            android:name="com.example.khatabuddy.DashboardActivity"
+            android:exported="true"
+            android:theme="@style/Theme.Demo_Company">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+        <activity
+            android:name=".LoginActivity"
+            android:exported="true">
+
+            <!-- <intent-filter> -->
+            <!-- <action android:name="android.intent.action.MAIN" /> -->
+
+
+            <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
+            <!-- </intent-filter> -->
+        </activity>
+<!--        <activity-->
+<!--            android:name=".MainActivity"-->
+<!--            android:exported="true"-->
+<!--            android:label="@string/title_activity_main"-->
+<!--            android:theme="@style/Theme.TryonBillApp" />-->
+<!--        <activity-->
+<!--            android:name=".SearchActivity"-->
+<!--            android:exported="false" />-->
+        <activity
+            android:name=".P_Transaction_Recycler_Activity"
+            android:exported="false" />
+<!--        <activity-->
+<!--            android:name=".Cashbook_Recycler_Activity"-->
+<!--            android:exported="false"-->
+<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+        <activity
+            android:name=".Cashbook_Activity"
+            android:exported="false"
+            android:theme="@style/AppTheme.AppBarOverlay" />
+        <activity
+            android:name=".Party_Transaction_Activity"
+            android:exported="false" />
+<!--        <activity-->
+<!--            android:name=".Main_Activity_2"-->
+<!--            android:exported="true" />-->
+<!--        <activity-->
+<!--            android:name=".Recycler_View_Activity"-->
+<!--            android:exported="false"-->
+<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+        <activity
+            android:name=".Party_Form_Activity"
+            android:exported="true" />
+<!--        <activity-->
+<!--            android:name=".Recycler_Activity"-->
+<!--            android:exported="false"-->
+<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+        <activity
+            android:name=".Comapny_Form_Activity"
+            android:exported="false"
+            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />
+
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.provider"
+            android:exported="false"
+            android:grantUriPermissions="true"
+            tools:replace="android:authorities">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/file_paths" />
+        </provider>
+
+        <activity
+            android:name="com.canhub.cropper.CropImageActivity"
+            android:theme="@style/Base.Theme.AppCompat" />
+        <activity
+            android:name="com.example.khatabuddy.ViewPdf"
+            android:exported="false" />
+    </application>
+
+</manifest>

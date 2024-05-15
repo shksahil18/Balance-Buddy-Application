@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Recycler_View_Activity">
+
+    <RelativeLayout
+        android:id="@+id/main1"
+        android:background="#03A9F4"
+        android:layout_width="match_parent"
+        android:layout_height="55sp">
+
+        <ImageView
+            android:id="@+id/back1"
+            android:src="@drawable/ic_arrow_back_24"
+            android:layout_width="40sp"
+            android:layout_marginStart="10sp"
+            android:layout_height="match_parent"/>
+
+        <ImageView
+            android:id="@+id/search1"
+            android:src="@drawable/search"
+            android:layout_alignParentRight="true"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="10sp"
+            android:layout_centerVertical="true"
+            android:visibility="gone"
+            app:tint="@color/white"/>
+
+        <TextView
+            android:id="@+id/heading"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/product_sans_bold"
+            android:text="PARTY FORM"
+            android:textColor="#fff"
+            android:textSize="20sp" />
+    </RelativeLayout>
+
+    <EditText
+        android:id="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/main1"
+        />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/RecyclerView"
+        android:layout_below="@+id/searchView"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"/>
+
+    <androidx.appcompat.widget.AppCompatButton
+        android:id="@+id/Add_Party"
+        android:text="ADD PARTY"
+        android:textColor="#F6F4F4"
+        android:backgroundTint="#00BCD4"
+        android:layout_width="match_parent"
+        android:layout_height="50sp"
+        android:layout_alignParentBottom="true"/>
+
+
+</RelativeLayout>

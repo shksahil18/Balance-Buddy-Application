@@ -1,0 +1,47 @@
+{
+  "project_info": {
+    "project_number": "456530156776",
+    "project_id": "democompany-417006",
+    "storage_bucket": "democompany-417006.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:456530156776:android:6a29d80c68ec5e04337d5d",
+        "android_client_info": {
+          "package_name": "com.example.demo_company"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "456530156776-14o922m0md5psh4euvnr02taa61oectg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.demo_company",
+            "certificate_hash": "6ff97224f7bbd568e649957b5cebe3a0903af0e0"
+          }
+        },
+        {
+          "client_id": "456530156776-s2sgi8ke0ka65vhmgbbacttpem0inldq.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCGvbGhSltGmsWLpKh6aN_Hjv1PU5gF17o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "456530156776-s2sgi8ke0ka65vhmgbbacttpem0inldq.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@color/screen_background">
+
+
+    <ImageView
+        android:id="@+id/close"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:layout_marginBottom="3sp"
+        android:padding="10sp"
+        android:src="@drawable/ic_clear"
+        app:tint="@color/primary" />
+
+
+    <View
+        android:id="@+id/seperator"
+        android:layout_width="match_parent"
+        android:layout_height="1sp"
+        android:layout_below="@+id/close"
+        android:background="@color/primarylight" />
+
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/companyRecyclerView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/seperator"
+        android:layout_marginTop="10sp" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/addCompany"
+        style="@style/Widget.MaterialComponents.Button.UnelevatedButton"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/companyRecyclerView"
+        android:layout_marginTop="10sp"
+        android:layout_marginBottom="15sp"
+        android:layout_marginStart="10sp"
+        android:layout_marginEnd="10sp"
+        app:cornerRadius="20sp"
+        app:backgroundTint="@color/primary"
+        android:text="Add Company" />
+
+</RelativeLayout>

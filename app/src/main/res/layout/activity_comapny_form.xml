@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".Comapny_Form_Activity">
+
+    <RelativeLayout
+        android:id="@+id/main"
+        android:background="#03A9F4"
+        android:layout_width="match_parent"
+        android:layout_height="55sp">
+
+        <ImageView
+            android:id="@+id/back"
+            android:src="@drawable/ic_arrow_back_24"
+            android:layout_width="40sp"
+            android:layout_marginStart="10sp"
+            android:layout_height="match_parent"/>
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:text="Create Company"
+            android:fontFamily="@font/product_sans_bold"
+            android:textColor="#fff"
+            android:textSize="25sp"
+            android:textStyle="bold" />
+    </RelativeLayout>
+
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/main"
+        android:orientation="vertical">
+
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/cname"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="@string/entercompanyname">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_Cname"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/cphone"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="@string/entercompanymobileno">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_C_Phone_No"
+                android:layout_width="match_parent"
+                android:inputType="phone"
+                android:fontFamily="@font/product_sans_regular"
+                android:maxLength="10"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/cemail"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="@string/enteremail1">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/Et_C_Email"
+            android:inputType="textEmailAddress"
+            android:layout_width="match_parent"
+            android:fontFamily="@font/product_sans_regular"
+            android:layout_height="wrap_content" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/caddress"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="@string/enteraddress1">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_C_Address"
+                android:inputType="textPostalAddress"
+                android:layout_width="match_parent"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <CheckBox
+            android:id="@+id/check"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:layout_gravity="center_horizontal"
+            android:text="@string/isdefault"
+            android:fontFamily="@font/product_sans_bold"
+            android:textSize="15sp" />
+
+        <RelativeLayout
+            android:id="@+id/image_rl"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:layout_above="@+id/bottom">
+
+            <RelativeLayout
+                android:id="@+id/image_preview_rl"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content">
+
+                <ImageView
+                    android:id="@+id/preview_img"
+                    android:layout_width="150sp"
+                    android:layout_height="150sp"
+                    android:src="@drawable/ic_add_image" />
+
+                <ImageView
+                    android:id="@+id/clear_img"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_toRightOf="@+id/preview_img"
+                    android:padding="5sp"
+                    android:src="@drawable/ic_clear" />
+            </RelativeLayout>
+
+            <Button
+                android:id="@+id/pick_img"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/image_preview_rl"
+                android:layout_marginTop="5sp"
+                android:fontFamily="@font/product_sans_bold"
+                android:layout_marginEnd="5sp"
+                android:text="@string/selectimage1" />
+
+            <Button
+                android:id="@+id/get_img"
+                android:visibility="gone"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_below="@+id/image_preview_rl"
+                android:layout_marginStart="5sp"
+                android:fontFamily="@font/product_sans_bold"
+                android:layout_marginTop="5sp"
+                android:layout_toRightOf="@id/pick_img"
+                android:text="@string/previewimag1" />
+
+        </RelativeLayout>
+    </LinearLayout>
+
+
+
+
+    <LinearLayout
+        android:id="@+id/bottom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        android:weightSum="2">
+
+        <Button
+            android:id="@+id/SUBMIT"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10sp"
+            android:layout_marginEnd="5sp"
+            android:layout_weight="1"
+            android:backgroundTint="#000"
+            android:text="@string/submit3"
+            android:textColor="#F6F4F4" />
+
+        <Button
+            android:id="@+id/VIEW"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_weight="1"
+            android:backgroundTint="#000"
+            android:text="@string/view3"
+            android:textColor="#F6F4F4" />
+    </LinearLayout>
+
+</RelativeLayout>
