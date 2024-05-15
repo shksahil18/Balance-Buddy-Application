@@ -129,7 +129,7 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         database = new DataHelper(this);
         manager = new PrefManager(DashboardActivity.this);
 
-
+        //demo git testing
         initToolbar();
         mAuth = FirebaseAuth.getInstance();
         tab_layout = findViewById(R.id.tab_layout);
