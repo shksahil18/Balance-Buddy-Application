@@ -4,10 +4,12 @@ import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -24,6 +26,7 @@ import android.widget.ImageView;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.canhub.cropper.CropImageContract;
 import com.canhub.cropper.CropImageContractOptions;
@@ -48,7 +51,7 @@ public class Party_Transaction_Activity extends AppCompatActivity {
 
     EditText Et_PTId, Et_PTAmount, Et_TNotes, Et_Bill_No, Et_TDate, Et_Company_Id;
 
-    Button SUBMIT, VIEW, pick_img, get_img;
+    Button SUBMIT, delete, pick_img, get_img;
 
     RadioGroup Rg_PTransaction;
 
@@ -98,7 +101,7 @@ public class Party_Transaction_Activity extends AppCompatActivity {
         Et_TDate = findViewById(R.id.Et_TDate);
 //        Et_Company_Id = findViewById(R.id.Et_Company_Id);
         SUBMIT = findViewById(R.id.SUBMIT);
-        VIEW = findViewById(R.id.VIEW);
+        delete = findViewById(R.id.delete);
         pick_img = findViewById(R.id.pick_img);
         get_img = findViewById(R.id.get_img);
         Rg_PTransaction = findViewById(R.id.Rg_PTransaction);
@@ -205,15 +208,38 @@ public class Party_Transaction_Activity extends AppCompatActivity {
             }
         });
 
-//        VIEW.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//                Intent intent = new Intent(Party_Transaction_Activity.this, P_Transaction_Recycler_Activity.class);
-//                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-//                startActivity(intent);
-//            }
-//        });
+        delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(Party_Transaction_Activity.this);
+                builder.setTitle("Delete Transaction");
+                builder.setMessage("Are you sure you want to delete this transaction ?");
+                builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        boolean success = dataHelper.deletePartyTransactionDataById(editTransactionId);
+                        if (success)
+                        {
+                            finish();
+                        }
+                        else {
+                            Toast.makeText(Party_Transaction_Activity.this, "Unable to delete transaction data. Please try again.", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+                builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+
+                builder.create();
+                builder.show();
+            }
+        });
 
         pick_img.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -363,6 +389,7 @@ public class Party_Transaction_Activity extends AppCompatActivity {
             getImage(partyTransactionModel.getBill_Image());
 
             SUBMIT.setText("Update");
+            delete.setVisibility(View.VISIBLE);
 
 
         }

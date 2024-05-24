@@ -53,4 +53,39 @@ public class Utils {
             return null;
         }
     }
+
+    public static long getDiff(String date, String format)
+    {
+        if (date.equals(""))
+        {
+            return -1;
+        }
+        SimpleDateFormat simpleDateFormat = new SimpleDateFormat(format);
+        try {
+            Date date1 = simpleDateFormat.parse(date);
+            Date date2 = new Date();
+
+            return  printDifference(date1, date2);
+
+        } catch (ParseException e) {
+            e.printStackTrace();
+        }
+        return -1;
+    }
+
+    public static long printDifference(Date startDate, Date endDate) {
+        //milliseconds
+        long different = endDate.getTime() - startDate.getTime();
+
+
+        long secondsInMilli = 1000;
+        long minutesInMilli = secondsInMilli * 60;
+        long hoursInMilli = minutesInMilli * 60;
+        long daysInMilli = hoursInMilli * 24;
+
+        long elapsedDays = different / daysInMilli;
+
+//        System.out.printf( "%d days", elapsedDays);
+        return  elapsedDays;
+    }
 }

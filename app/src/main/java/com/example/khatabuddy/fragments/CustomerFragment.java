@@ -2,6 +2,7 @@ package com.example.khatabuddy.fragments;
 
 import static android.icu.lang.UCharacter.GraphemeClusterBreak.V;
 
+import android.content.Context;
 import android.content.DialogInterface;
 import android.content.Intent;
 import android.media.Image;
@@ -18,19 +19,23 @@ import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ArrayAdapter;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.ListView;
+import android.widget.PopupMenu;
 import android.widget.SearchView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.demo_company.DataHelper;
 import com.example.demo_company.P_Transaction_Recycler_Activity;
 import com.example.demo_company.PartyModel;
 import com.example.demo_company.Party_Form_Activity;
+import com.example.demo_company.Party_Transaction_Activity;
 import com.example.demo_company.R;
 import com.example.khatabuddy.Adapters.CustomerAdapter;
 import com.example.khatabuddy.Customer_Data_Activity;
@@ -72,7 +77,7 @@ public class CustomerFragment extends Fragment {
 
     PrintReport printReport;
 
-//    NumberFormat nf;
+    NumberFormat nf;
     public CustomerFragment(DataHelper database) {
         this.database = database;
     }
@@ -89,8 +94,8 @@ public class CustomerFragment extends Fragment {
                              Bundle savedInstanceState) {
         Log.d("=======>>>", "FRAGMENT CALL :: " );
 
-//        nf = NumberFormat.getInstance(new Locale("en", "IN"));
-//        nf.setMaximumFractionDigits(2);
+        nf = NumberFormat.getInstance(new Locale("en", "IN"));
+        nf.setMaximumFractionDigits(2);
         partyModels = new ArrayList<>();
         ViewGroup view = (ViewGroup) inflater.inflate(R.layout.fragment_customer, container, false);
         addCustomer = view.findViewById(R.id.addCustomer);
@@ -203,20 +208,82 @@ public class CustomerFragment extends Fragment {
     CustomerAdapter.onClicklistner clicklistner = new CustomerAdapter.onClicklistner() {
 
         @Override
-        public void onItemClick(PartyModel partyModel, int position, View v) {
+        public void onItemClick(PartyModel partyModel, int position, View v, Context context) {
             if (v.getId() == R.id.customerlayout)
             {
-                Intent intent = new Intent(getContext(),P_Transaction_Recycler_Activity.class);
+                Intent intent = new Intent(context,P_Transaction_Recycler_Activity.class);
                 intent.putExtra("PARTY_ID", partyModel.getParty_Id());
                 intent.putExtra("PARTY_NAME", partyModel.getParty_Name());
                 startActivity(intent);
             }
+            else if (v.getId() == R.id.remind)
+            {
+                popupmenu(v, position,partyModel, context);
+            }
         }
     };
 
-    @Override
-    public void onResume() {
-        super.onResume();
+
+    private void popupmenu(View v, int position,PartyModel partyModel,Context context) {
+        PopupMenu popupMenu = new PopupMenu(context, v);
+        popupMenu.getMenuInflater().inflate(R.menu.remind_1, popupMenu.getMenu());
+        popupMenu.show();
+        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                if (item.getItemId() == R.id.edit)
+                {
+                    Intent intent = new Intent(context, Party_Form_Activity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    intent.putExtra("PARTY_ID", partyModel.getParty_Id());
+                    intent.putExtra("isCustomer",true);
+                    context.startActivity(intent);
+                }
+                if (item.getItemId() == R.id.delete)
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(context);
+                    builder.setTitle("Delete Customer");
+                    builder.setMessage("Are you sure you want to delete this customer ?");
+                    builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+
+                            boolean isDeletePossible = database.isPartyDeletePossible(partyModel.getParty_Id());
+                            if (isDeletePossible)
+                            {
+                                boolean success = database.deletePartyDataByID(partyModel.getParty_Id());
+                                if(success)
+                                {
+                                    refreshData();
+                                }
+                                else {
+                                    Toast.makeText(context, "Unable to delete customer. Please try again.", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                            else {
+                                Toast.makeText(context, "Customer Cannot be Delete Because related transaction already exists.", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+
+                    builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+
+                        }
+                    });
+
+                    builder.create();
+                    builder.show();
+
+                }
+                return true;
+            }
+        });
+    }
+
+    private void refreshData()
+    {
         partyModels.clear();
         partyModels.addAll(database.ViewCustomerData());
         customerAdapter.notifyDataSetChanged();
@@ -235,9 +302,15 @@ public class CustomerFragment extends Fragment {
             }
         }
 
-//        creditAmt.setText("" + nf.format( totalCredit));
+//        creditAmt.setText("₹ " + nf.format( totalCredit));
         creditAmt.setText("" + Tools.formatter.format(totalCredit));
         debitAmt.setText("" + Tools.formatter.format(Math.abs(totalDebit)));
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        refreshData();
     }
 
     private void getSearchedParty(String searchText)

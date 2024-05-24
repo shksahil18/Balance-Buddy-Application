@@ -284,11 +284,11 @@ public class Customer_Data_Activity extends AppCompatActivity {
 
         if (diff >= 0)
         {
-            diff_amount.setText("You will get: " + Tools.formatter.format(diff));
+            diff_amount.setText("You will get: " + Tools.formatter.format (diff));
             diff_amount.setTextColor(Color.parseColor("#43A146"));
         }
         else {
-            diff_amount.setText("You will give: " + Tools.formatter.format(Math.abs(diff)));
+            diff_amount.setText("You will give: " + Tools.formatter.format (Math.abs(diff)));
             diff_amount.setTextColor(Color.parseColor("#F44336"));
         }
 

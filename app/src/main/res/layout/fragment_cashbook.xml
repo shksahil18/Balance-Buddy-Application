@@ -325,26 +325,30 @@
         android:weightSum="2"
         tools:ignore="NotSibling">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
             android:id="@+id/Cash_In"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="CASH IN "
+            android:text="₹  CASH IN "
+            android:textSize="16sp"
             android:textColor="#000"
             android:backgroundTint="#BFFB79"
             android:layout_weight="1"
-            android:layout_marginStart="5sp"
+            android:layout_marginStart="10sp"
             android:layout_marginEnd="5sp"/>
 
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
             android:id="@+id/Cash_Out"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="CASH OUT"
+            android:text="₹  CASH OUT"
+            android:textSize="16sp"
             android:textColor="#000"
             android:backgroundTint="#FB2727"
             android:layout_weight="1"
             android:layout_marginStart="5sp"
-            android:layout_marginEnd="5sp"/>
+            android:layout_marginEnd="10sp"/>
     </LinearLayout>
 </RelativeLayout>

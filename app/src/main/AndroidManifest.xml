@@ -7,6 +7,8 @@
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
+    <queries> <package android:name="com.whatsapp" /> </queries>
+
     <application
         android:name=".ApplicationClass"
         android:allowBackup="true"
@@ -69,15 +71,14 @@
 <!--            android:exported="false" />-->
         <activity
             android:name=".P_Transaction_Recycler_Activity"
-            android:exported="false" />
+            android:exported="true" />
 <!--        <activity-->
 <!--            android:name=".Cashbook_Recycler_Activity"-->
 <!--            android:exported="false"-->
 <!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
         <activity
             android:name=".Cashbook_Activity"
-            android:exported="false"
-            android:theme="@style/AppTheme.AppBarOverlay" />
+            android:exported="false" />
         <activity
             android:name=".Party_Transaction_Activity"
             android:exported="false" />
@@ -97,8 +98,7 @@
 <!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
         <activity
             android:name=".Comapny_Form_Activity"
-            android:exported="false"
-            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />
+            android:exported="false"/>
 
         <provider
             android:name="androidx.core.content.FileProvider"

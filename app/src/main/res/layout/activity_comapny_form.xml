@@ -6,29 +6,7 @@
     android:orientation="vertical"
     tools:context=".Comapny_Form_Activity">
 
-    <RelativeLayout
-        android:id="@+id/main"
-        android:background="#03A9F4"
-        android:layout_width="match_parent"
-        android:layout_height="55sp">
 
-        <ImageView
-            android:id="@+id/back"
-            android:src="@drawable/ic_arrow_back_24"
-            android:layout_width="40sp"
-            android:layout_marginStart="10sp"
-            android:layout_height="match_parent"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:text="Create Company"
-            android:fontFamily="@font/product_sans_bold"
-            android:textColor="#fff"
-            android:textSize="25sp"
-            android:textStyle="bold" />
-    </RelativeLayout>
 
 
     <LinearLayout
@@ -122,6 +100,7 @@
             android:layout_marginStart="10sp"
             android:layout_gravity="center_horizontal"
             android:text="@string/isdefault"
+            android:visibility="gone"
             android:fontFamily="@font/product_sans_bold"
             android:textSize="15sp" />
 
@@ -190,27 +169,35 @@
         android:orientation="horizontal"
         android:weightSum="2">
 
-        <Button
-            android:id="@+id/SUBMIT"
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
+            android:id="@+id/Delete"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="10sp"
             android:layout_marginEnd="5sp"
             android:layout_weight="1"
-            android:backgroundTint="#000"
-            android:text="@string/submit3"
+            android:backgroundTint="@color/red"
+            android:text="Delete"
+            android:visibility="gone"
+            android:textSize="18sp"
             android:textColor="#F6F4F4" />
 
-        <Button
-            android:id="@+id/VIEW"
+        <com.google.android.material.button.MaterialButton
+        style="@style/Widget.Material3.Button"
+            android:id="@+id/SUBMIT"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="5sp"
             android:layout_marginEnd="10sp"
             android:layout_weight="1"
             android:backgroundTint="#000"
-            android:text="@string/view3"
-            android:textColor="#F6F4F4" />
+            android:text="@string/submit3"
+            android:textColor="#F6F4F4"
+            android:textSize="18sp"
+            />
+
+
     </LinearLayout>
 
 </RelativeLayout>

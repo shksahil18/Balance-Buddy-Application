@@ -3,4 +3,5 @@
     <cache-path name="shared_images" path="images/"/>
     <files-path name="shared_images" path="images/"/>
     <files-path name="files" path="Documents/"/>
+    <cache-path name="database" path="."/>
 </paths>

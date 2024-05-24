@@ -33,7 +33,7 @@
             android:layout_marginEnd="10sp"
             android:layout_centerVertical="true"
             android:fontFamily="@font/product_sans_bold"
-            android:text="You Got/Give"
+            android:text="You Got/Give: "
             android:textColor="#000"
             android:textSize="20sp" />
 
@@ -159,26 +159,30 @@
         android:orientation="horizontal"
         android:weightSum="2">
 
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
             android:id="@+id/Cash_In"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="5sp"
+            android:layout_marginStart="10sp"
             android:layout_marginEnd="5sp"
             android:layout_weight="1"
+            android:textSize="16sp"
             android:backgroundTint="#BFFB79"
-            android:text="You Got"
+            android:text="₹  You Got"
             android:textColor="#000" />
 
-        <Button
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
             android:id="@+id/Cash_Out"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="5sp"
-            android:layout_marginEnd="5sp"
+            android:layout_marginEnd="10sp"
             android:layout_weight="1"
             android:backgroundTint="#FB2727"
-            android:text="You Give"
+            android:text="₹  You Give"
+            android:textSize="16sp"
             android:textColor="#000" />
 
     </LinearLayout>

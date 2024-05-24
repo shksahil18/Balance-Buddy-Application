@@ -1,5 +1,12 @@
 package com.example.khatabuddy;
 
+import static com.example.demo_company.DataHelper.dbname;
+import static com.example.khatabuddy.BackUp_Activity.REQUEST_CODE_SIGN_IN_FOR_TAKE_BACKUP;
+
+import androidx.activity.result.ActivityResult;
+import androidx.activity.result.ActivityResultCallback;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
@@ -13,9 +20,15 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 import androidx.viewpager2.widget.ViewPager2;
 
+import android.app.Activity;
+import android.app.Dialog;
+import android.app.ProgressDialog;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.net.Uri;
 import android.os.Bundle;
+import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
@@ -33,6 +46,9 @@ import com.example.demo_company.PrefManager;
 import com.example.demo_company.R;
 import com.example.khatabuddy.Adapters.CompanyAdapter;
 import com.example.khatabuddy.Adapters.ViewPagerAdapter;
+import com.example.khatabuddy.Util.DriveServiceHelper;
+import com.example.khatabuddy.Util.Tools;
+import com.example.khatabuddy.Util.Utils;
 import com.example.khatabuddy.fragments.CashbookFragment;
 import com.example.khatabuddy.fragments.CustomerFragment;
 import com.example.khatabuddy.fragments.SupplierFragment;
@@ -41,12 +57,19 @@ import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
 import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
+import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.OnCompleteListener;
+import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.navigation.NavigationView;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
+import com.google.api.client.extensions.android.http.AndroidHttp;
+import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
+import com.google.api.client.json.gson.GsonFactory;
+import com.google.api.services.drive.Drive;
+import com.google.api.services.drive.DriveScopes;
 import com.google.firebase.auth.AuthCredential;
 import com.google.firebase.auth.AuthResult;
 import com.google.firebase.auth.FirebaseAuth;
@@ -54,8 +77,18 @@ import com.google.firebase.auth.GoogleAuthProvider;
 import com.squareup.picasso.Picasso;
 
 import java.io.File;
+import java.io.InputStream;
+import java.io.OutputStream;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Collection;
+import java.util.Date;
 import java.util.List;
+import java.util.Locale;
+import java.util.concurrent.Executor;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class DashboardActivity extends AppCompatActivity  implements NavigationView.OnNavigationItemSelectedListener{
 
@@ -94,6 +127,11 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
     }
 
     private FragmentRefreshListener fragmentRefreshListener;
+    GoogleSignInAccount account;
+    Drive googleDriveService;
+    private DriveServiceHelper mDriveServiceHelper;
+    ProgressDialog progress;
+
 
     @Override
     public boolean onNavigationItemSelected(@NonNull MenuItem item) {
@@ -129,9 +167,10 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         database = new DataHelper(this);
         manager = new PrefManager(DashboardActivity.this);
 
-        //demo git testing
-        initToolbar();
         mAuth = FirebaseAuth.getInstance();
+        account = GoogleSignIn.getLastSignedInAccount(DashboardActivity.this);
+        initToolbar();
+
         tab_layout = findViewById(R.id.tab_layout);
         view_pager = findViewById(R.id.view_pager);
 
@@ -152,6 +191,17 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
                     }
                 }).attach();
 
+        ExecutorService executor = Executors.newSingleThreadExecutor();
+        Handler handler = new Handler(Looper.getMainLooper());
+        executor.execute(() -> {
+            //Background work here
+            handler.post(() -> {
+                //UI Thread work here
+                doWeTakeDriveBackup();
+            });
+        });
+
+
     }
 
     private void initToolbar()
@@ -161,15 +211,7 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         companyRl = findViewById(R.id.companyRl);
         companyName = findViewById(R.id.companyName);
 
-        companyModels = database.viewData();
-        for (CompanyModel c : companyModels)
-        {
-            if (c.getIs_default() == 1)
-            {
-                companyName.setText("" + c.getCompany_Name());
-                companyNameHeader.setText("" + c.getCompany_Name());
-            }
-        }
+
         companyRl.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -188,17 +230,31 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         RelativeLayout companyEdit = header.findViewById(R.id.companyEdit);
         ImageView userImage = header.findViewById(R.id.userImage);
         TextView userName = header.findViewById(R.id.userName);
+        TextView SignIn = header.findViewById(R.id.SignIn);
 
-        if (manager.getString("USERNAME" , null) != null)
+//        Log.d("=======>>> account ::", "=================>> " + account);
+//        Log.d("=======>>> account ::", "=======account.isExpired()==========>> " + account.isExpired());
+//        Log.d("=======>>> account ::", "=======account.getDisplayName()==========>> " + account.getDisplayName());
+        if (account != null)
         {
-            userName.setText(manager.getString("USERNAME", ""));
+
+            if (account.getDisplayName() != null)
+            {
+                userName.setText(account.getDisplayName() != null ? account.getDisplayName() : "Guest");
+            }
+//            Log.d("=======>>> PROFILE ::", "=================>> " + manager.getString("USERPROFILE" , null));
+            if (account.getPhotoUrl() != null)
+            {
+                Picasso.get().load(account.getPhotoUrl())
+                        .error(R.mipmap.ic_launcher_round).into(userImage);
+            }
+            SignIn.setText("Sign Out");
         }
-        Log.d("=======>>> PROFILE ::", "=================>> " + manager.getString("USERPROFILE" , null));
-        if (manager.getString("USERPROFILE" , null) != null)
-        {
-            Picasso.get().load(manager.getString("USERPROFILE", ""))
-                    .error(R.mipmap.ic_launcher_round).into(userImage);
+        else {
+            SignIn.setText("Sign In");
         }
+
+
         ActionBarDrawerToggle toggle = new ActionBarDrawerToggle(
                 this, drawer_layout, toolbar, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
         toggle.setDrawerIndicatorEnabled(true);
@@ -219,9 +275,18 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
 
         SignIn.setOnClickListener((View.OnClickListener) view -> {
 
-            Intent intent = googleSignInClient.getSignInIntent();
-
-            startActivityForResult(intent, 100);
+            if (account != null)
+            {
+                googleSignInClient.signOut();
+                account = null;
+                displayToast("Signing Out Successfully.");
+                startActivity(new Intent(DashboardActivity.this, DashboardActivity.class).setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP));
+                finish();
+            }
+            else {
+                Intent intent = googleSignInClient.getSignInIntent();
+                startActivityForResult(intent, 100);
+            }
         });
 
         companyEdit.setOnClickListener(new View.OnClickListener() {
@@ -267,6 +332,41 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
                 } catch (ApiException e) {
                     e.printStackTrace();
                 }
+            }
+        }
+        else if (requestCode == REQUEST_CODE_SIGN_IN_FOR_TAKE_BACKUP) {
+            // Called after user is signed in.
+            if (resultCode == RESULT_OK) {
+                Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+                try {
+
+                    // Google Sign In was successful, authenticate with Firebase
+                    GoogleSignInAccount account = task.getResult(ApiException.class);
+
+                    Collection<String> scopes = new ArrayList<>();
+                    scopes.add(DriveScopes.DRIVE_APPDATA);
+                    scopes.add(DriveScopes.DRIVE_FILE);
+                    GoogleAccountCredential credential =
+                            GoogleAccountCredential.usingOAuth2(
+                                    this, scopes);
+                    credential.setSelectedAccount(account.getAccount());
+                    googleDriveService =
+                            new Drive.Builder(
+                                    AndroidHttp.newCompatibleTransport(),
+                                    new GsonFactory(),
+                                    credential)
+                                    .setApplicationName("Khata Buddy")
+                                    .build();
+
+                    // The DriveServiceHelper encapsulates all REST API and SAF functionality.
+                    // Its instantiation is required before handling any onClick actions.
+                    mDriveServiceHelper = new DriveServiceHelper(DashboardActivity.this, googleDriveService);
+                    createFile();
+                } catch (ApiException e) {
+                    // Google Sign In failed, update UI appropriately
+                    e.printStackTrace();
+                }
+//                    connectToDrive(isBackup);
             }
         }
     }
@@ -352,62 +452,62 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
     }
 
 
-    private void popupmenu(View v, CompanyModel companyModel, int position) {
-        PopupMenu popupMenu = new PopupMenu(this, v);
-        popupMenu.getMenuInflater().inflate(R.menu.company_popup_menu, popupMenu.getMenu());
-        popupMenu.show();
-        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-            @Override
-            public boolean onMenuItemClick(MenuItem item) {
-                if (item.getItemId() == R.id.setActive) {
-                    boolean flag = database.setCurrentCompanyActive(companyModel.getCompany_Id());
-                    if (flag)
-                    {
-                        manager.setInt("COMPANY_ID", companyModel.getCompany_Id());
-                        manager.setString("COMPANY_NAME", companyModel.getCompany_Name());
-                        companyName.setText("" + companyModel.getCompany_Name());
-                        companyModels.clear();
-                        companyModels.addAll(database.viewData());
-                        companyAdapter.notifyDataSetChanged();
-                        updateFragment();
-                    }
-
-                }
-                else if(item.getItemId() == R.id.editCompany){
-
-                    Intent intent = new Intent(DashboardActivity.this,Comapny_Form_Activity.class);
-                    intent.putExtra("COMPANY_ID", companyModel.getCompany_Id());
-                    startActivity(intent);
-                }
-
-                else if(item.getItemId() == R.id.deleteCompany){
-
-                    AlertDialog.Builder builder=new AlertDialog.Builder(DashboardActivity.this);
-                    builder.setTitle("Delete Company");
-                    builder.setMessage("Are you sure you want to delete this company?");
-                    builder.setPositiveButton("yes", new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-                            String imageName = companyModel.getCompany_img();
-                            database.deleteCompanyDataByID(companyModel.getCompany_Id());
-                            companyAdapter.notifyDataSetChanged();
-                            deleteImage(imageName);
-                        }
-                    });
-                    builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
-                        @Override
-                        public void onClick(DialogInterface dialog, int which) {
-
-                        }
-                    });
-
-                    builder.create();
-                    builder.show();
-                }
-                return true;
-            }
-        });
-    }
+//    private void popupmenu(View v, CompanyModel companyModel, int position) {
+//        PopupMenu popupMenu = new PopupMenu(this, v);
+//        popupMenu.getMenuInflater().inflate(R.menu.company_popup_menu, popupMenu.getMenu());
+//        popupMenu.show();
+//        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+//            @Override
+//            public boolean onMenuItemClick(MenuItem item) {
+//                if (item.getItemId() == R.id.setActive) {
+//                    boolean flag = database.setCurrentCompanyActive(companyModel.getCompany_Id());
+//                    if (flag)
+//                    {
+//                        manager.setInt("COMPANY_ID", companyModel.getCompany_Id());
+//                        manager.setString("COMPANY_NAME", companyModel.getCompany_Name());
+//                        companyName.setText("" + companyModel.getCompany_Name());
+//                        companyModels.clear();
+//                        companyModels.addAll(database.viewData());
+//                        companyAdapter.notifyDataSetChanged();
+//                        updateFragment();
+//                    }
+//
+//                }
+//                else if(item.getItemId() == R.id.editCompany){
+//
+//                    Intent intent = new Intent(DashboardActivity.this,Comapny_Form_Activity.class);
+//                    intent.putExtra("COMPANY_ID", companyModel.getCompany_Id());
+//                    startActivity(intent);
+//                }
+//
+//                else if(item.getItemId() == R.id.deleteCompany){
+//
+//                    AlertDialog.Builder builder=new AlertDialog.Builder(DashboardActivity.this);
+//                    builder.setTitle("Delete Company");
+//                    builder.setMessage("Are you sure you want to delete this company?");
+//                    builder.setPositiveButton("yes", new DialogInterface.OnClickListener() {
+//                        @Override
+//                        public void onClick(DialogInterface dialog, int which) {
+//                            String imageName = companyModel.getCompany_img();
+//                            database.deleteCompanyDataByID(companyModel.getCompany_Id());
+//                            companyAdapter.notifyDataSetChanged();
+//                            deleteImage(imageName);
+//                        }
+//                    });
+//                    builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+//                        @Override
+//                        public void onClick(DialogInterface dialog, int which) {
+//
+//                        }
+//                    });
+//
+//                    builder.create();
+//                    builder.show();
+//                }
+//                return true;
+//            }
+//        });
+//    }
 
     private void updateFragment()
     {
@@ -421,5 +521,294 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
     protected void onResume() {
         super.onResume();
         Log.d("======>>", "=================>> ON RESUME OF DASHBOARD ::: " );
+        companyModels.clear();
+
+        companyModels.addAll(database.viewData());
+        for (CompanyModel c : companyModels)
+        {
+            if (c.getIs_default() == 1)
+            {
+                manager.setInt("COMPANY_ID", c.getCompany_Id());
+                manager.setString("COMPANY_NAME", c.getCompany_Name());
+                companyName.setText("" + c.getCompany_Name());
+                companyNameHeader.setText("" + c.getCompany_Name());
+            }
+        }
+        if (companyAdapter != null)
+        {
+            companyAdapter.notifyDataSetChanged();
+        }
+    }
+
+    private void doWeTakeDriveBackup() {
+        Log.d("======>>", "=================>> doWeTakeDriveBackup::: " );
+        Log.d("======>>", "=================>> doWeTakeDriveBackup::: " + database.getSetting("ENABLE_AUTO_BACKUP") );
+        if (database.getSetting("ENABLE_AUTO_BACKUP").equals("true")) {
+            String lasttime = database.getSetting("LAST_DRIVE_BACKUP_TIME");
+            Log.d("======>>", "=================>> doWeTakeDriveBackup:: lasttime: " + lasttime );
+            if (!lasttime.equals("") && !lasttime.equals("NONE")) {
+                int backup_after_days = Integer.parseInt(database.getSetting("AUTO_BACKUP_DAYS"));
+                long days = Utils.getDiff(lasttime, "dd MMM yyyy hh:mm");
+                Log.d("======>>", "=================>> doWeTakeDriveBackup:: backup_after_days: " + backup_after_days );
+                Log.d("======>>", "=================>> doWeTakeDriveBackup:: days: " + days );
+                if (days >= backup_after_days) {
+
+                    account = GoogleSignIn.getLastSignedInAccount(DashboardActivity.this);
+                    Log.d("======>>", "=================>> doWeTakeDriveBackup:: account: " + account );
+                    if (account == null) {
+                        signIn();
+                    } else {
+
+                        Collection<String> scopes = new ArrayList<>();
+                        scopes.add(DriveScopes.DRIVE_APPDATA);
+                        scopes.add(DriveScopes.DRIVE_FILE);
+                        GoogleAccountCredential credential =
+                                GoogleAccountCredential.usingOAuth2(
+                                        this, scopes);
+                        credential.setSelectedAccount(account.getAccount());
+                        Drive googleDriveService =
+                                new com.google.api.services.drive.Drive.Builder(
+                                        AndroidHttp.newCompatibleTransport(),
+                                        new GsonFactory(),
+                                        credential)
+                                        .setApplicationName("Khata Buddy")
+                                        .build();
+
+                        mDriveServiceHelper = new DriveServiceHelper(DashboardActivity.this, googleDriveService);
+
+                        createFile();
+
+                    }
+                }
+            } else {
+
+                account = GoogleSignIn.getLastSignedInAccount(DashboardActivity.this);
+                Log.d("======>>", "=================>> doWeTakeDriveBackup:: else account: " + account );
+                if (account == null) {
+                    signIn();
+                } else {
+
+                    Collection<String> scopes = new ArrayList<>();
+                    scopes.add(DriveScopes.DRIVE_APPDATA);
+                    scopes.add(DriveScopes.DRIVE_FILE);
+                    GoogleAccountCredential credential =
+                            GoogleAccountCredential.usingOAuth2(
+                                    this, scopes);
+                    credential.setSelectedAccount(account.getAccount());
+                    Drive googleDriveService =
+                            new com.google.api.services.drive.Drive.Builder(
+                                    AndroidHttp.newCompatibleTransport(),
+                                    new GsonFactory(),
+                                    credential)
+                                    .setApplicationName("Khata Buddy")
+                                    .build();
+
+                    mDriveServiceHelper = new DriveServiceHelper(DashboardActivity.this, googleDriveService);
+
+                    createFile();
+                }
+            }
+        } else {
+            Log.d("======>>", "=======>> doWeTakeDriveBackup::: else  " );
+            String lasttime = database.getSetting("LAST_LOCAL_BACKUP_TIME");
+            String installtime = database.getSetting("APP_INSTALL_TIME");
+            Log.d("======>>", "=======>> doWeTakeDriveBackup::: else  " + lasttime );
+            Log.d("======>>", "=======>> doWeTakeDriveBackup::: else installtime " + installtime );
+
+            int backup_after_days = Integer.parseInt(database.getSetting("MANUAL_BACKUP_DAYS"));
+
+            Log.d("======>>", "=======>> doWeTakeDriveBackup::: else backup_after_days " + backup_after_days );
+            if (!lasttime.equals("") && !lasttime.equals("NONE")) {
+                Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if ");
+                long days = Utils.getDiff(lasttime, "dd MMM yyyy hh:mm");
+                if (days >= backup_after_days) {
+                    ShowBackupReminder(lasttime);
+                }
+            } else {
+                Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first else ");
+                String last_reminder = manager.getString("SET_LAST_BACKUP_REMINDER", "");
+
+                Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if :: last_reminder " + last_reminder);
+                if (!last_reminder.equals("") && !last_reminder.equals("NONE")) {
+                    Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if :: last_reminder  if" );
+                    long days = Utils.getDiff(last_reminder, "dd MMM yyyy hh:mm");
+                    Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if :: last_reminder  if days :: " + days );
+                    if (days >= 3) {
+                        ShowBackupReminder(lasttime);
+                    }
+                }
+                else {
+                    Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if :: last_reminder  else ");
+                    long days = Utils.getDiff(installtime, "dd MMM yyyy hh:mm");
+                    Log.d("======>>", "=======>> doWeTakeDriveBackup::: else first if :: last_reminder  else days ::  " + days);
+                    if (days >= backup_after_days) {
+                        ShowBackupReminder("");
+                    }
+                }
+            }
+        }
+    }
+
+    public void ShowBackupReminder(String lasttime) {
+        final Dialog alertDialog1 = new Dialog(DashboardActivity.this, R.style.CustomDialog);
+        alertDialog1.setContentView(R.layout.backup_reminder);
+
+        TextView last_backup = (TextView) alertDialog1.findViewById(R.id.last_backup);
+        Button btnBackupEmail = (Button) alertDialog1.findViewById(R.id.btnBackupEmail);
+        Button btnBackupPhone = (Button) alertDialog1.findViewById(R.id.btnBackupPhone);
+        Button btnRemindLater = (Button) alertDialog1.findViewById(R.id.btnRemindLater);
+
+        if (!lasttime.equals("")) {
+            last_backup.setVisibility(View.VISIBLE);
+            last_backup.setText("Last backup: " + lasttime);
+        }
+
+        alertDialog1.setCancelable(false);
+        alertDialog1.show();
+
+        btnBackupEmail.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Date c = Calendar.getInstance().getTime();
+                SimpleDateFormat df = new SimpleDateFormat("dd-MM-yyyy", Locale.getDefault());
+                String formattedDate = df.format(c);
+
+
+                File folder = getCacheDir();;
+
+                boolean success = true;
+                if (!folder.exists())
+                    success = folder.mkdirs();
+                if (success) {
+
+                    String out = folder + File.separator + formattedDate + ".db";
+
+                    Tools.backup(DashboardActivity.this, out, database);
+                }
+                alertDialog1.dismiss();
+            }
+        });
+        btnBackupPhone.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                performBackup();
+                alertDialog1.dismiss();
+            }
+        });
+        btnRemindLater.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View view) {
+                Calendar c = Calendar.getInstance();
+                SimpleDateFormat dateformat = new SimpleDateFormat("dd MMM yyyy hh:mm");
+                String datetime = dateformat.format(c.getTime());
+                manager.setString("SET_LAST_BACKUP_REMINDER", datetime);
+
+                alertDialog1.dismiss();
+            }
+        });
+    }
+
+    public void performBackup() {
+        Intent intent = new Intent(Intent.ACTION_CREATE_DOCUMENT);
+        intent.addCategory(Intent.CATEGORY_OPENABLE);
+        intent.setType("application/octet-stream");
+        SimpleDateFormat sdf = new SimpleDateFormat("dd-MM-yyyy_HH-mm");
+        final String backupFileName = sdf.format(new Date()) + ".db";
+        intent.putExtra(Intent.EXTRA_TITLE, backupFileName);
+        createBackupActivityLauncher.launch(intent);
+    }
+    ActivityResultLauncher<Intent> createBackupActivityLauncher = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            new ActivityResultCallback<ActivityResult>() {
+                @Override
+                public void onActivityResult(ActivityResult result) {
+                    if (result.getResultCode() == Activity.RESULT_OK) {
+                        Uri backupFileUri = result.getData().getData();
+                        Log.d("======>> ", "=========<>>>> BACK UP URI ::: " + backupFileUri);
+                        exportDB(backupFileUri);
+                        Calendar c = Calendar.getInstance();
+                        SimpleDateFormat dateformat = new SimpleDateFormat("dd MMM yyyy hh:mm");
+                        String datetime = dateformat.format(c.getTime());
+                        database.setSetting("LAST_LOCAL_BACKUP_TIME", datetime);
+
+
+                        Toast.makeText(DashboardActivity.this, "Backup has been saved!" , Toast.LENGTH_SHORT).show();
+                    }
+                }
+            });
+
+    private void exportDB(Uri _backupfileuri){
+        try {
+            String databaseBackupFile = getApplicationContext().getDatabasePath(dbname).toString();
+            java.io.File dbbackupfile = new java.io.File(databaseBackupFile);
+
+
+            Uri dbFileUri = Uri.fromFile(dbbackupfile);
+
+            InputStream inputStream = getContentResolver().openInputStream(dbFileUri);
+            OutputStream outputStream = getContentResolver().openOutputStream(_backupfileuri);
+
+            Tools.copyFile(inputStream,outputStream);
+
+        } catch (final Exception e)
+        {
+            e.printStackTrace();
+        }
+
+    }
+
+    private void createFile() {
+        showProgressBar(null);
+        if (mDriveServiceHelper != null) {
+
+            mDriveServiceHelper.createFile()
+                    .addOnSuccessListener(new OnSuccessListener<String>() {
+                        @Override
+                        public void onSuccess(String s) {
+                            Calendar c = Calendar.getInstance();
+                            SimpleDateFormat dateformat = new SimpleDateFormat("dd MMM yyyy hh:mm");
+                            String datetime = dateformat.format(c.getTime());
+                            database.setSetting("LAST_DRIVE_BACKUP_TIME", datetime);
+                            Toast.makeText(DashboardActivity.this, "Backup Stored", Toast.LENGTH_SHORT).show();
+                            dismissProgressBar();
+                        }
+                    })
+                    .addOnFailureListener(exception -> {
+//                        Log.e(TAG, "Couldn't create file.", exception);
+                        dismissProgressBar();
+                    });
+        }
+    }
+
+    private void signIn() {
+        GoogleSignInClient GoogleSignInClient = buildGoogleSignInClient();
+        startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_TAKE_BACKUP);
+    }
+
+    private GoogleSignInClient buildGoogleSignInClient() {
+        GoogleSignInOptions signInOptions =
+                new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                        .requestScopes(new Scope(DriveScopes.DRIVE_APPDATA), new Scope(DriveScopes.DRIVE_FILE))
+                        .requestEmail()
+                        .build();
+        return GoogleSignIn.getClient(this, signInOptions);
+    }
+
+    private void showProgressBar(String msg)
+    {
+        progress = new ProgressDialog(this);
+        progress.setTitle("Loading");
+        progress.setMessage(msg != null ? msg : "Wait while loading...");
+        progress.setCancelable(false); // disable dismiss by tapping outside of the dialog
+        progress.show();
+
+    }
+
+    private void dismissProgressBar()
+    {
+        if (progress != null && progress.isShowing())
+        {
+            progress.dismiss();
+        }
     }
 }

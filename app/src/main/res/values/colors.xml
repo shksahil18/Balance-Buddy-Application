@@ -17,5 +17,7 @@
     <color name="test">#BCCACA</color>
     <color name="tab_deactive">#004C4C</color>
     <color name="status_bar">#027372</color>
+    <color name="add_items_grey">#000</color>
+    <color name="grey">#3c3c3c</color>
 
 </resources>

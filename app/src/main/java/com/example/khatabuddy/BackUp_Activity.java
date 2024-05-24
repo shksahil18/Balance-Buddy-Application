@@ -19,16 +19,19 @@ import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
+import android.view.Menu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.RelativeLayout;
 import android.widget.Toast;
 
 import com.example.demo_company.DataHelper;
 import com.example.demo_company.R;
 import com.example.khatabuddy.Adapters.BackupAdapter;
 import com.example.khatabuddy.Util.DriveServiceHelper;
+import com.example.khatabuddy.Util.Tools;
 import com.google.android.gms.auth.api.signin.GoogleSignIn;
 import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
 import com.google.android.gms.auth.api.signin.GoogleSignInClient;
@@ -37,6 +40,7 @@ import com.google.android.gms.common.api.ApiException;
 import com.google.android.gms.common.api.Scope;
 import com.google.android.gms.tasks.OnSuccessListener;
 import com.google.android.gms.tasks.Task;
+import com.google.android.material.button.MaterialButton;
 import com.google.api.client.extensions.android.http.AndroidHttp;
 import com.google.api.client.googleapis.extensions.android.gms.auth.GoogleAccountCredential;
 import com.google.api.client.json.gson.GsonFactory;
@@ -75,19 +79,35 @@ public class BackUp_Activity extends AppCompatActivity {
     List<File> files;
 
     BackupAdapter backupAdapter;
+    RelativeLayout no_data;
+    MaterialButton signin;
+    RecyclerView backupRecycler;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_back_up);
         initToobar();
+        files = new ArrayList<>();
         dataHelper = new DataHelper(BackUp_Activity.this);
         takeBackUp = findViewById(R.id.takeBackup);
         restoreBackup = findViewById(R.id.restoreBackup);
         takeBackupGdrive = findViewById(R.id.takeBackupGdrive);
         restoreBackupGdrive = findViewById(R.id.restoreBackupGdrive);
+        no_data = findViewById(R.id.no_data);
+        signin = findViewById(R.id.signin);
 
         account = GoogleSignIn.getLastSignedInAccount(BackUp_Activity.this);
+
+
+        backupRecycler = findViewById(R.id.backupRecycler);
+
+        backupAdapter = new BackupAdapter(BackUp_Activity.this, files, onItemClickListener2);
+        LinearLayoutManager layoutManager1 = new LinearLayoutManager(this);
+
+        backupRecycler.setLayoutManager(layoutManager1);
+        backupRecycler.setHasFixedSize(false);
+        backupRecycler.setAdapter(backupAdapter);
 
         takeBackUp.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -103,18 +123,20 @@ public class BackUp_Activity extends AppCompatActivity {
             }
         });
 
-        takeBackupGdrive.setOnClickListener(new View.OnClickListener() {
+        signin.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 signIn();
             }
         });
-        restoreBackupGdrive.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                query();
-            }
-        });
+//        restoreBackupGdrive.setOnClickListener(new View.OnClickListener() {
+//            @Override
+//            public void onClick(View v) {
+//                query();
+//            }
+//        });
+
+
         query();
     }
 
@@ -141,11 +163,23 @@ public class BackUp_Activity extends AppCompatActivity {
     }
 
     @Override
+    public boolean onCreateOptionsMenu( Menu menu ) {
+
+        getMenuInflater().inflate(R.menu.menu_drive_backup, menu);
+        return super.onCreateOptionsMenu(menu);
+    }
+
+    @Override
     public boolean onOptionsItemSelected( @NonNull MenuItem item ) {
 
         if (item.getItemId() == android.R.id.home)
         {
             finish();
+            return true;
+        }
+        else if (item.getItemId() == R.id.action_take_backup)
+        {
+            takeDriveBackup();
             return true;
         }
         return super.onOptionsItemSelected(item);
@@ -176,7 +210,7 @@ public class BackUp_Activity extends AppCompatActivity {
             InputStream inputStream = getContentResolver().openInputStream(dbFileUri);
             OutputStream outputStream = getContentResolver().openOutputStream(_backupfileuri);
 
-            copyFile(inputStream,outputStream);
+            Tools.copyFile(inputStream,outputStream);
 
         } catch (final Exception e)
         {
@@ -185,27 +219,7 @@ public class BackUp_Activity extends AppCompatActivity {
 
     }
 
-    public static boolean copyFile(InputStream input, OutputStream output) {
-        try {
-            byte[] buf = new byte[1024];
-            int len;
-            while ((len = input.read(buf)) > 0) {
-                output.write(buf, 0, len);
-            }
-        } catch (Exception e) {
-            e.printStackTrace();
-            return false;
-        } finally {
-            try {
-                if (input != null)
-                    input.close();
-                if (output != null)
-                    output.close();
-            } catch (Exception e) {
-            }
-        }
-        return true;
-    }
+
 
     public void pickDatabaseBackup() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -244,7 +258,7 @@ public class BackUp_Activity extends AppCompatActivity {
             InputStream inputStream = getContentResolver().openInputStream(_backupfileuri);
             OutputStream outputStream = getContentResolver().openOutputStream(dbFileUri);
 
-            copyFile(inputStream,outputStream);
+            Tools.copyFile(inputStream,outputStream);
 
             Toast.makeText(this, "Database has been restored!" , Toast.LENGTH_SHORT).show();
         }
@@ -258,7 +272,7 @@ public class BackUp_Activity extends AppCompatActivity {
 
     private void signIn() {
         GoogleSignInClient GoogleSignInClient = buildGoogleSignInClient();
-        startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_TAKE_BACKUP);
+        startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_RESTORE_BACKUP);
     }
 
 
@@ -362,7 +376,7 @@ public class BackUp_Activity extends AppCompatActivity {
                         @Override
                         public void onSuccess(String s) {
                             Toast.makeText(BackUp_Activity.this, "Backup Stored", Toast.LENGTH_SHORT).show();
-
+                            query();
                             dismissProgressBar();
                         }
                     })
@@ -402,11 +416,14 @@ public class BackUp_Activity extends AppCompatActivity {
                     .addOnSuccessListener(fileList -> {
 
                         if (fileList != null && fileList.getFiles() != null && fileList.getFiles().size() > 0) {
-                            files = fileList.getFiles();
+                            files.clear();
+                            files.addAll(fileList.getFiles());
                             runOnUiThread(new Runnable() {
                                 @Override
                                 public void run() {
-                                    RestoreBackUpPopup();
+                                    no_data.setVisibility(View.GONE);
+                                    backupRecycler.setVisibility(View.VISIBLE);
+                                    backupAdapter.notifyDataSetChanged();
                                 }
                             });
 
@@ -418,8 +435,14 @@ public class BackUp_Activity extends AppCompatActivity {
                     .addOnFailureListener(exception -> exception.printStackTrace());
         }
         else {
-            GoogleSignInClient GoogleSignInClient = buildGoogleSignInClient();
-            startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_RESTORE_BACKUP);
+            if (account == null) {
+                no_data.setVisibility(View.VISIBLE);
+                backupRecycler.setVisibility(View.GONE);
+            }
+            else {
+                GoogleSignInClient GoogleSignInClient = buildGoogleSignInClient();
+                startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_RESTORE_BACKUP);
+            }
         }
     }
 
@@ -449,14 +472,7 @@ public class BackUp_Activity extends AppCompatActivity {
 //            }
 //        });
 
-        RecyclerView backupRecycler = findViewById(R.id.backupRecycler);
 
-        backupAdapter = new BackupAdapter(BackUp_Activity.this, files, onItemClickListener2);
-        LinearLayoutManager layoutManager1 = new LinearLayoutManager(this);
-
-        backupRecycler.setLayoutManager(layoutManager1);
-        backupRecycler.setHasFixedSize(false);
-        backupRecycler.setAdapter(backupAdapter);
 
     }
 
@@ -540,6 +556,35 @@ public class BackUp_Activity extends AppCompatActivity {
         } catch (Exception e) {
             Toast.makeText(BackUp_Activity.this, "Unable to import database. Retry", Toast.LENGTH_SHORT).show();
             e.printStackTrace();
+        }
+    }
+
+    private void takeDriveBackup()
+    {
+        if (googleDriveService != null && mDriveServiceHelper != null) {
+            Collection<String> scopes = new ArrayList<>();
+            scopes.add(DriveScopes.DRIVE_APPDATA);
+            scopes.add(DriveScopes.DRIVE_FILE);
+            GoogleAccountCredential credential =
+                    GoogleAccountCredential.usingOAuth2(
+                            this, scopes);
+            credential.setSelectedAccount(account.getAccount());
+            googleDriveService =
+                    new Drive.Builder(
+                            AndroidHttp.newCompatibleTransport(),
+                            new GsonFactory(),
+                            credential)
+                            .setApplicationName("Khata Buddy")
+                            .build();
+
+            // The DriveServiceHelper encapsulates all REST API and SAF functionality.
+            // Its instantiation is required before handling any onClick actions.
+            mDriveServiceHelper = new DriveServiceHelper(BackUp_Activity.this, googleDriveService);
+            createFile();
+        }
+        else {
+            GoogleSignInClient GoogleSignInClient = buildGoogleSignInClient();
+            startActivityForResult(GoogleSignInClient.getSignInIntent(), REQUEST_CODE_SIGN_IN_FOR_TAKE_BACKUP);
         }
     }
 }

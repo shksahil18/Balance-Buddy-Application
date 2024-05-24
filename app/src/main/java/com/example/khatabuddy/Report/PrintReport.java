@@ -103,7 +103,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -113,7 +113,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -122,7 +122,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -290,7 +290,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -300,7 +300,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -309,7 +309,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -478,7 +478,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -488,7 +488,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -497,7 +497,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -665,7 +665,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -675,7 +675,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -684,7 +684,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -851,7 +851,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -861,7 +861,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -870,7 +870,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -1040,7 +1040,7 @@ public class PrintReport {
             PdfPCell cell;
 
             if (companyModel != null) {
-                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 14, Font.BOLD)));
+                cell = new PdfPCell(new Phrase(companyModel.getCompany_Name(), new Font(text_font, 25, Font.BOLD)));
                 cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);
@@ -1050,7 +1050,7 @@ public class PrintReport {
 
                 if (companyModel.getCompany_Address() != null && companyModel.getCompany_Address().trim().length() > 0) {
 
-                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 12, Font.NORMAL)));
+                    cell = new PdfPCell(new Phrase(companyModel.getCompany_Address(), new Font(text_font, 14, Font.NORMAL)));
                     cell.setHorizontalAlignment(Element.ALIGN_CENTER);
                     cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                     cell.setBorder(Rectangle.NO_BORDER);
@@ -1059,7 +1059,7 @@ public class PrintReport {
                     table1.addCell(cell);
                 }
 
-                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 12, Font.NORMAL)));
+                cell = new PdfPCell(new Phrase("Report Date: " + Utils.convertDateToString(Calendar.getInstance().getTime()), new Font(text_font, 10, Font.NORMAL)));
                 cell.setHorizontalAlignment(Element.ALIGN_RIGHT);
                 cell.setVerticalAlignment(Element.ALIGN_MIDDLE);
                 cell.setBorder(Rectangle.NO_BORDER);

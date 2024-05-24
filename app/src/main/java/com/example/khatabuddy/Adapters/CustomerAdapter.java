@@ -40,7 +40,7 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.MyView
 
 
     public interface onClicklistner{
-        void onItemClick(PartyModel partyModel, int position, View v);
+        void onItemClick(PartyModel partyModel, int position, View v, Context context);
     }
     @NonNull
     @Override
@@ -59,7 +59,7 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.MyView
         holder.customer_name.setText(""+partyModelList.get(position).getParty_Name());
         holder.entrycount.setText("Entry :" +partyModelList.get(position).getRecordCount());
         double amount = partyModelList.get(position).getcAmount() - partyModelList.get(position).getdAmount();
-        holder.amount.setText("" + Tools.formatter.format(Math.abs(amount)));
+        holder.amount.setText("" +Tools.formatter.format(Math.abs(amount)));
         if (amount > 0)
         {
             holder.amount.setTextColor(Color.parseColor("#43A146"));
@@ -70,7 +70,7 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.MyView
             holder.status.setText("You will give");
         }
 //        holder.status.setText("" +partyModelList.get(position));
-        holder.onBind(partyModelList.get(position), position);
+        holder.onBind(partyModelList.get(position), position, context);
     }
 
     @Override
@@ -97,44 +97,23 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.MyView
             status = view.findViewById(R.id.status);
             customerlayout = view.findViewById(R.id.customerlayout);
         }
-        public void onBind(PartyModel partyModel, int position) {
+        public void onBind(PartyModel partyModel, int position, Context context) {
 
             remind.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    popupmenu(v, position,partyModel);
+
+                    clicklistner.onItemClick(partyModel,position,v, context);
                 }
             });
             customerlayout.setOnClickListener(new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
-                    clicklistner.onItemClick(partyModel,position,v);
+                    clicklistner.onItemClick(partyModel,position,v, context);
                 }
             });
         }
-        private void popupmenu(View v, int position,PartyModel partyModel) {
-            PopupMenu popupMenu = new PopupMenu(context, v);
-            popupMenu.getMenuInflater().inflate(R.menu.remind_1, popupMenu.getMenu());
-            popupMenu.show();
-            popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
-                @Override
-                public boolean onMenuItemClick(MenuItem item) {
-                    if (item.getItemId() == R.id.edit)
-                    {
-                        Intent intent = new Intent(context, Party_Form_Activity.class);
-                        intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-                        intent.putExtra("PARTY_ID", partyModel.getParty_Id());
-                        intent.putExtra("isCustomer",true);
-                        context.startActivity(intent);
-                    }
-                    if (item.getItemId() == R.id.delete)
-                    {
 
-                    }
-                    return true;
-                }
-            });
-        }
 
     }
 }

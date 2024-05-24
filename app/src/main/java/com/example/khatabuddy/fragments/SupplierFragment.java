@@ -1,8 +1,11 @@
 package com.example.khatabuddy.fragments;
 
+import android.content.Context;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.os.Bundle;
 
+import androidx.appcompat.app.AlertDialog;
 import androidx.fragment.app.Fragment;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
@@ -11,11 +14,14 @@ import androidx.swiperefreshlayout.widget.SwipeRefreshLayout;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.LayoutInflater;
+import android.view.MenuItem;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageView;
+import android.widget.PopupMenu;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.demo_company.DataHelper;
 import com.example.demo_company.P_Transaction_Recycler_Activity;
@@ -181,7 +187,7 @@ public class SupplierFragment extends Fragment {
     SupplierAdapter.onClicklistner clicklistner = new SupplierAdapter.onClicklistner(){
 
         @Override
-        public void onItemClick(PartyModel partyModel, int position, View v) {
+        public void onItemClick(PartyModel partyModel, int position, View v, Context context) {
 
             if (v.getId() == R.id.supplierlayout)
             {
@@ -191,12 +197,73 @@ public class SupplierFragment extends Fragment {
                 intent.putExtra("isSupplier",true);
                 startActivity(intent);
             }
+            else if (v.getId() == R.id.remind)
+            {
+                popupmenu(v, position,partyModel, context);
+            }
 
         }
     };
 
-    public void onResume() {
-        super.onResume();
+    private void popupmenu(View v, int position, PartyModel partyModel, Context context) {
+        PopupMenu popupMenu = new PopupMenu(context, v);
+        popupMenu.getMenuInflater().inflate(R.menu.remind_1, popupMenu.getMenu());
+        popupMenu.show();
+        popupMenu.setOnMenuItemClickListener(new PopupMenu.OnMenuItemClickListener() {
+            @Override
+            public boolean onMenuItemClick(MenuItem item) {
+                if (item.getItemId() == R.id.edit)
+                {
+                    Intent intent = new Intent(context, Party_Form_Activity.class);
+                    intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                    intent.putExtra("PARTY_ID", partyModel.getParty_Id());
+//                    intent.putExtra("isCustomer",true);
+                    context.startActivity(intent);
+                }
+                if (item.getItemId() == R.id.delete)
+                {
+                    AlertDialog.Builder builder = new AlertDialog.Builder(context);
+                    builder.setTitle("Delete Supplier");
+                    builder.setMessage("Are you sure you want to delete this supplier ?");
+                    builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+
+                            boolean isDeletePossible = database.isPartyDeletePossible(partyModel.getParty_Id());
+                            if (isDeletePossible)
+                            {
+                                boolean success = database.deletePartyDataByID(partyModel.getParty_Id());
+                                if(success)
+                                {
+                                    refreshData();
+                                }
+                                else {
+                                    Toast.makeText(context, "Unable to delete supplier. Please try again.", Toast.LENGTH_SHORT).show();
+                                }
+                            }
+                            else {
+                                Toast.makeText(context, "Supplier Cannot be Delete Because related transaction already exists.", Toast.LENGTH_LONG).show();
+                            }
+                        }
+                    });
+
+                    builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                        @Override
+                        public void onClick(DialogInterface dialog, int which) {
+
+                        }
+                    });
+
+                    builder.create();
+                    builder.show();
+
+                }
+                return true;
+            }
+        });
+    }
+
+    private void refreshData(){
         partyModels.clear();
         partyModels.addAll(database.ViewSupplierData());
         supplierAdapter.notifyDataSetChanged();
@@ -215,6 +282,10 @@ public class SupplierFragment extends Fragment {
 
         creditAmt.setText("" + Tools.formatter.format(CreditTotal));
         debitAmt.setText("" + Tools.formatter.format(Math.abs(DebitTotal)));
+    }
+    public void onResume() {
+        super.onResume();
+        refreshData();
     }
 
     private void getSearchedParty(String searchText)

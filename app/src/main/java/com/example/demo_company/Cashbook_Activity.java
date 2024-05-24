@@ -2,10 +2,14 @@ package com.example.demo_company;
 
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
 import android.annotation.SuppressLint;
 import android.app.DatePickerDialog;
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.net.Uri;
@@ -13,6 +17,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.DatePicker;
@@ -43,7 +48,7 @@ public class Cashbook_Activity extends AppCompatActivity {
 
     EditText Et_CAmount, Et_CT_Notes, Et_CBill_No, Et_CTDate,Et_Company_Id;
 
-    Button SUBMIT, VIEW, pick_img, get_img;
+    Button SUBMIT, Delete, pick_img, get_img;
 
     ImageView preview_img, clear_img,back3;
 
@@ -68,10 +73,16 @@ public class Cashbook_Activity extends AppCompatActivity {
 
 
 
+    @SuppressLint("MissingInflatedId")
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_cashbook);
+
+        Intent intent = getIntent();
+        isCashIn = intent.getBooleanExtra("isCashIn", false);
+
+
 
         dataHelper = new DataHelper(Cashbook_Activity.this);
         manager = new PrefManager(Cashbook_Activity.this);
@@ -82,7 +93,7 @@ public class Cashbook_Activity extends AppCompatActivity {
         Et_CTDate = findViewById(R.id.Et_CTDate);
 //        Et_Company_Id = findViewById(R.id.Et_Company_Id);
         SUBMIT = findViewById(R.id.SUBMIT);
-        VIEW = findViewById(R.id.VIEW);
+        Delete = findViewById(R.id.Delete);
         pick_img = findViewById(R.id.pick_img);
         get_img = findViewById(R.id.get_img);
         preview_img = findViewById(R.id.preview_img);
@@ -91,16 +102,6 @@ public class Cashbook_Activity extends AppCompatActivity {
         back3 = findViewById(R.id.back3);
         debit = findViewById(R.id.debit);
         credit = findViewById(R.id.credit);
-
-        Et_CTDate.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-                StartdatePicker();
-            }
-        });
-
-        Intent intent = getIntent();
-        isCashIn = intent.getBooleanExtra("isCashIn", false);
         if (isCashIn)
         {
             credit.setChecked(true);
@@ -108,12 +109,19 @@ public class Cashbook_Activity extends AppCompatActivity {
         else {
             debit.setChecked(true);
         }
+        Et_CTDate.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                StartdatePicker();
+            }
+        });
+
 
         if (intent.hasExtra("CASHBOOK_ID") && intent.getIntExtra("CASHBOOK_ID", 0) > 0) {
             editCashbookId = intent.getIntExtra("CASHBOOK_ID", 0);
             setData();
         }
-
+        initToobar();
 
 
 
@@ -182,16 +190,38 @@ public class Cashbook_Activity extends AppCompatActivity {
             }
         });
 
-//        VIEW.setOnClickListener(new View.OnClickListener() {
-//            @Override
-//            public void onClick(View v) {
-//
-//                Intent intent = new Intent(Cashbook_Activity.this, Cashbook_Recycler_Activity.class);
-//                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-//                startActivity(intent);
-//            }
-//        });
+        Delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(Cashbook_Activity.this);
+                builder.setTitle("Delete Transaction");
+                builder.setMessage("Are you sure you want to delete this transaction ?");
+                builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
 
+                        boolean success = dataHelper.deleteCashbookDataById(editCashbookId);
+                        if (success)
+                        {
+                            finish();
+                        }
+                        else {
+                            Toast.makeText(Cashbook_Activity.this, "Unable to delete transaction data. Please try again.", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                });
+
+                builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+
+                builder.create();
+                builder.show();
+            }
+        });
         pick_img.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -227,6 +257,30 @@ public class Cashbook_Activity extends AppCompatActivity {
             }
         });
     }
+
+    private void initToobar()
+    {
+        ActionBar actionBar = getSupportActionBar();
+
+        actionBar.setDisplayHomeAsUpEnabled(true);
+        actionBar.setHomeButtonEnabled(true);
+        actionBar.setDisplayUseLogoEnabled(true);
+        actionBar.setDisplayShowHomeEnabled(true);
+        actionBar.setElevation(0);
+        actionBar.setTitle(isCashIn ? "Cash In" : "Cash Out");
+    }
+
+    @Override
+    public boolean onOptionsItemSelected( @NonNull MenuItem item ) {
+
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
 
     public void openImageUri() {
         CropImageOptions cropImageOptions = new CropImageOptions();
@@ -309,10 +363,11 @@ public class Cashbook_Activity extends AppCompatActivity {
             Et_CBill_No.setText("" + cashbookModel.getBill_Number());
             Et_CTDate.setText("" + cashbookModel.getTransaction_Date());
             if (cashbookModel.getTransaction_Type().equals("Debit")){
+                isCashIn = false;
                 debit.setChecked(true);
             }
             else {
-
+                isCashIn = true;
                credit.setChecked(true);
             }
 //            Et_Company_Id.setText("" + cashbookModel.getCompany_Id());
@@ -321,6 +376,7 @@ public class Cashbook_Activity extends AppCompatActivity {
             getImage(cashbookModel.getBill_Img());
 
             SUBMIT.setText("Update");
+            Delete.setVisibility(View.VISIBLE);
 
         }
     }

@@ -362,15 +362,15 @@ public class Supplier_Data_Activity extends AppCompatActivity {
 
         if (diff >= 0)
         {
-            diff_amount.setText("Purchase: " + Tools.formatter.format(diff));
+            diff_amount.setText("Purchase: " + Tools.formatter.format (diff));
             diff_amount.setTextColor(Color.parseColor("#43A146"));
         }
         else {
-            diff_amount.setText("Payment: " + Tools.formatter.format(Math.abs(diff)));
+            diff_amount.setText("Payment: " + Tools.formatter.format (Math.abs(diff)));
             diff_amount.setTextColor(Color.parseColor("#F44336"));
         }
 
-        creditAmt.setText("" + Tools.formatter.format(totalCredit));
-        debitAmt.setText("" + Tools.formatter.format(totalDebit));
+        creditAmt.setText("" + Tools.formatter.format (totalCredit));
+        debitAmt.setText("" + Tools.formatter.format (totalDebit));
     }
 }

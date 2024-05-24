@@ -10,9 +10,11 @@ import androidx.recyclerview.widget.RecyclerView;
 import android.annotation.SuppressLint;
 import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.pm.PackageManager;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.media.Image;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.MenuItem;
@@ -21,6 +23,7 @@ import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.khatabuddy.Util.Tools;
 import com.google.android.material.button.MaterialButton;
@@ -93,10 +96,10 @@ public class P_Transaction_Recycler_Activity extends AppCompatActivity {
 
         if (isSupplier)
         {
-            Cash_In.setText("Purchase");
-            Cash_Out.setText("Payment");
-            You_Got.setText("Purchase");
-            You_Give.setText("Payment");
+            Cash_In.setText("₹  Purchase");
+            Cash_Out.setText("₹  Payment");
+            You_Got.setText("₹  Purchase");
+            You_Give.setText("₹  Payment");
             send_reminder.setText("WhatsApp");
             send_sms.setText("Call");
             send_reminder.setIcon(getDrawable(R.drawable.whatsapp));
@@ -115,6 +118,89 @@ public class P_Transaction_Recycler_Activity extends AppCompatActivity {
 
         recyclerView.setAdapter(pTransactionAdapter);
 
+        send_reminder.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View item) {
+                if (isSupplier)
+                {
+                    //supplier code
+                    String number = dataHelper.getPartyNumber(partyId);
+                    if (number != null && !number.trim().isEmpty())
+                    {
+                        String url = "https://api.whatsapp.com/send?phone=" + "91"+number;
+                        try {
+                            PackageManager pm = getPackageManager();
+                            pm.getPackageInfo("com.whatsapp", PackageManager.GET_ACTIVITIES);
+                            Intent i = new Intent(Intent.ACTION_VIEW);
+                            i.setData(Uri.parse(url));
+                            startActivity(i);
+                        } catch (PackageManager.NameNotFoundException e) {
+                            Toast.makeText(P_Transaction_Recycler_Activity.this, "Whatsapp app not installed in your phone", Toast.LENGTH_SHORT).show();
+                            e.printStackTrace();
+                        }
+                    }
+                }
+                else {
+                    //customer code
+                    if (totalAmount > 0)
+                    {
+                        String msg = "Your payment amount " + Tools.formatter.format(totalAmount) + "is Due. " +
+                                "Please complete your payment as soon as possible.\n\n" +
+                                "Regards,\n" +
+                                manager.getString("COMPANY_NAME", "");
+                        String number = dataHelper.getPartyNumber(partyId);
+                        if (number != null && !number.trim().isEmpty())
+                        {
+                            Intent sendIntent = new Intent("android.intent.action.MAIN");
+                            sendIntent.putExtra("jid","91" + number.trim() + "@s.whatsapp.net");
+                            sendIntent.putExtra(Intent.EXTRA_TEXT, msg);
+                            sendIntent.setAction(Intent.ACTION_SEND);
+                            sendIntent.setPackage("com.whatsapp");
+                            sendIntent.setType("text/plain");
+                            startActivity(sendIntent);
+                        }
+                    }
+
+                }
+            }
+        });
+
+        send_sms.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View item) {
+                if (isSupplier)
+                {
+                    //supplier code
+                    String number = dataHelper.getPartyNumber(partyId);
+                    if (number != null && !number.trim().isEmpty())
+                    {
+                        Intent callIntent = new Intent(Intent.ACTION_DIAL);
+                        callIntent.setData(Uri.parse("tel:" + number));
+                        startActivity(callIntent);
+                    }
+
+                }
+                else {
+                    //customer code
+                    if (totalAmount > 0)
+                    {
+                        String msg = "Your payment amount " + Tools.formatter.format(totalAmount) + "is Due. " +
+                                "Please complete your payment as soon as possible.\n\n" +
+                                "Regards,\n" +
+                                manager.getString("COMPANY_NAME", "");
+                        String number = dataHelper.getPartyNumber(partyId);
+                        if (number != null && !number.trim().isEmpty())
+                        {
+                            Intent intent = new Intent(Intent.ACTION_VIEW, Uri.parse("sms:" + number));
+                            intent.putExtra("sms_body", msg);
+                            startActivity(intent);
+                        }
+                    }
+
+
+                }
+            }
+        });
 
 
 //        Add_Transaction.setOnClickListener(new View.OnClickListener() {
@@ -304,12 +390,24 @@ public class P_Transaction_Recycler_Activity extends AppCompatActivity {
 //        double diff = creditAmout - debitAmount;
         if (totalAmount > 0)
         {
-            tamount.setText((isSupplier ? "Purchase: " : "You will get: " ) + totalAmount);
+            tamount.setText((isSupplier ? "Purchase : ₹  " : "You will get :  ₹" ) + totalAmount);
             tamount.setTextColor(Color.parseColor("#43A146"));
         }
         else {
-            tamount.setText((isSupplier ? "Advance: " : "You will give: ")+ Math.abs(totalAmount));
+            tamount.setText((isSupplier ? "Advance : ₹  " : "You will give :  ₹")+ Math.abs(totalAmount));
             tamount.setTextColor(Color.parseColor("#F44336"));
+
+
+            if (!isSupplier)
+            {
+                send_reminder.setEnabled(false);
+                send_sms.setEnabled(false);
+            }
+            else {
+                send_reminder.setEnabled(true);
+                send_sms.setEnabled(true);
+            }
         }
+
     }
 }

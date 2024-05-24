@@ -2,8 +2,12 @@ package com.example.demo_company;
 
 import androidx.activity.result.ActivityResultCallback;
 import androidx.activity.result.ActivityResultLauncher;
+import androidx.annotation.NonNull;
+import androidx.appcompat.app.ActionBar;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import android.content.DialogInterface;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.Color;
@@ -12,6 +16,7 @@ import android.os.Bundle;
 import android.provider.MediaStore;
 import android.text.TextUtils;
 import android.util.Log;
+import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
 import android.widget.CheckBox;
@@ -23,6 +28,7 @@ import com.canhub.cropper.CropImageContract;
 import com.canhub.cropper.CropImageContractOptions;
 import com.canhub.cropper.CropImageOptions;
 import com.canhub.cropper.CropImageView;
+import com.example.khatabuddy.DashboardActivity;
 
 import java.io.File;
 import java.io.FileOutputStream;
@@ -32,7 +38,7 @@ public class Comapny_Form_Activity extends AppCompatActivity {
 
     EditText Et_Cname,Et_C_Phone_No,Et_C_Email,Et_C_Address;
 
-    Button SUBMIT,VIEW,pick_img, get_img ;
+    Button SUBMIT,Delete,pick_img, get_img ;
 
     DataHelper dataHelper;
 
@@ -45,23 +51,22 @@ public class Comapny_Form_Activity extends AppCompatActivity {
 
     String oldImageName = null;
 
-    ImageView preview_img, clear_img,back;
+    ImageView preview_img, clear_img;
     PrefManager manager;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_comapny_form);
-
+        initToobar();
         dataHelper = new DataHelper(Comapny_Form_Activity.this);
         manager = new PrefManager(Comapny_Form_Activity.this);
         Et_Cname = findViewById(R.id.Et_Cname);
-        back = findViewById(R.id.back);
         Et_C_Phone_No = findViewById(R.id.Et_C_Phone_No);
         Et_C_Email = findViewById(R.id.Et_C_Email);
         Et_C_Address = findViewById(R.id.Et_C_Address);
         SUBMIT = findViewById(R.id.SUBMIT);
-        VIEW = findViewById(R.id.VIEW);
+        Delete = findViewById(R.id.Delete);
         checkBox = findViewById(R.id.check);
         pick_img = findViewById(R.id.pick_img);
         get_img = findViewById(R.id.get_img);
@@ -157,6 +162,56 @@ public class Comapny_Form_Activity extends AppCompatActivity {
 //                startActivity(intent);
 //            }
 //        });
+        Delete.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                AlertDialog.Builder builder = new AlertDialog.Builder(Comapny_Form_Activity.this);
+                builder.setTitle("Delete Company");
+                builder.setMessage("Are you sure you want to delete this company ?");
+                builder.setPositiveButton("Yes", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                        boolean isDeletePossible = dataHelper.isCompanyDeletePossible(editCompanyId);
+                        if (isDeletePossible)
+                        {
+                            boolean success = dataHelper.deleteCompanyDataByID(editCompanyId);
+                            if(success)
+                            {
+                                CompanyModel  companyModel = dataHelper.getCompanyRecordByDefaultCompany();
+                                if (companyModel != null)
+                                {
+                                    manager.setInt("COMPANY_ID", companyModel.getCompany_Id());
+                                    manager.setString("COMPANY_NAME", companyModel.getCompany_Name());
+                                }
+                                Toast.makeText(Comapny_Form_Activity.this, "Company Deleted Successfully.", Toast.LENGTH_SHORT).show();
+
+                                Intent intent = new Intent(Comapny_Form_Activity.this, DashboardActivity.class);
+                                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+                                startActivity(intent);
+                                finish();
+                            }
+                            else {
+                                Toast.makeText(Comapny_Form_Activity.this, "Unable to delete company. Please try again.", Toast.LENGTH_SHORT).show();
+                            }
+                        }
+                        else {
+                            Toast.makeText(Comapny_Form_Activity.this, "Company Cannot be Delete Because related transaction already exists.", Toast.LENGTH_LONG).show();
+                        }
+                    }
+                });
+
+                builder.setNegativeButton("No", new DialogInterface.OnClickListener() {
+                    @Override
+                    public void onClick(DialogInterface dialog, int which) {
+
+                    }
+                });
+
+                builder.create();
+                builder.show();
+            }
+        });
 
         pick_img.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -186,15 +241,6 @@ public class Comapny_Form_Activity extends AppCompatActivity {
         boolean flag = manager.getBoolean("FLAG", false);
         Log.d("=========>>> ", "================ FLAG ::: " + flag);
 
-        back.setOnClickListener(new View.OnClickListener() {
-            @Override
-            public void onClick(View v) {
-//                Intent intent = new Intent(Comapny_Form_Activity.this, Recycler_Activity.class);
-//                intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
-//                startActivity(intent);
-                finish();
-            }
-        });
     }
 
     public void openImageUri() {
@@ -281,6 +327,8 @@ public class Comapny_Form_Activity extends AppCompatActivity {
             editCompanyId = companyModel.getCompany_Id();
 
             SUBMIT.setText("Update");
+            Delete.setVisibility(View.VISIBLE);
+
 
         }
 
@@ -299,4 +347,28 @@ public class Comapny_Form_Activity extends AppCompatActivity {
             e.printStackTrace();
         }
     }
+
+    private void  initToobar()
+    {
+        ActionBar actionBar = getSupportActionBar();
+
+        actionBar.setDisplayHomeAsUpEnabled(true);
+        actionBar.setHomeButtonEnabled(true);
+        actionBar.setDisplayUseLogoEnabled(true);
+        actionBar.setDisplayShowHomeEnabled(true);
+        actionBar.setElevation(0);
+        actionBar.setTitle("Company");
+    }
+
+    @Override
+    public boolean onOptionsItemSelected( @NonNull MenuItem item ) {
+
+        if (item.getItemId() == android.R.id.home)
+        {
+            finish();
+            return true;
+        }
+        return super.onOptionsItemSelected(item);
+    }
+
 }

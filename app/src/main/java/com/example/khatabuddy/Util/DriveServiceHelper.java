@@ -149,7 +149,7 @@ public class DriveServiceHelper {
             public FileList call() throws Exception {
                 return mDriveService.files().list()
                         .setFields("files(id, name, createdTime)")
-                        .setOrderBy("createdTime desc")
+                        .setOrderBy("modifiedTime desc")
                         .setSpaces("appDataFolder").execute();
             }
         });

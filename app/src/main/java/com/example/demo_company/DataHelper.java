@@ -10,7 +10,9 @@ import android.util.Log;
 import com.example.khatabuddy.Util.Tools;
 import com.example.khatabuddy.Util.Utils;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.Calendar;
 import java.util.Collection;
 import java.util.List;
 
@@ -22,8 +24,10 @@ public class DataHelper extends SQLiteOpenHelper {
     public static String party_table = "Party_Form_Table";
     public static String party_transaction_table = "Party_Transaction_Table";
     public static String cashbook_table = "Cashbook_Table";
+    public static String setting_table = "Setting_Table";
 
-    public static int database_version = 1;
+
+    public static int database_version = 3;
 
     public DataHelper(Context context) {
         super(context, dbname, null, database_version);
@@ -79,11 +83,38 @@ public class DataHelper extends SQLiteOpenHelper {
         db.execSQL("INSERT INTO " + company_table+ " (company_name, company_phone_no, company_email, " +
                 " company_address, is_default, company_img) VALUES ('Khata Buddy', '', '', '', 1, '');");
 
+        db.execSQL("CREATE TABLE " + setting_table + "(" +
+                "setting_id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                "setting_name REAl," +
+                "setting_value TEXT)");
+
+        db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('ENABLE_AUTO_BACKUP', 'false');");
+        db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('LAST_LOCAL_BACKUP_TIME', 'NONE');");
+        db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('MANUAL_BACKUP_DAYS', '7');");
+        db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('AUTO_BACKUP_DAYS', '7');");
+
+        Calendar c = Calendar.getInstance();
+        SimpleDateFormat dateformat = new SimpleDateFormat("dd MMM yyyy hh:mm");
+        String datetime = dateformat.format(c.getTime());
+        db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('APP_INSTALL_TIME','"+datetime+"');");
     }
 
     @Override
-    public void onUpgrade(SQLiteDatabase sqLiteDatabase, int i, int i1) {
+    public void onUpgrade(SQLiteDatabase db, int old_version, int new_version) {
+        Log.d("=========>> ", "=============onUpgrade ::: old_version :: "+ old_version);
+        Log.d("=========>> ", "=============onUpgrade ::: "+ new_version);
+        if (old_version < 2)
+        {
+            db.execSQL("CREATE TABLE " + setting_table + "(" +
+                    "setting_id INTEGER PRIMARY KEY AUTOINCREMENT," +
+                    "setting_name REAl," +
+                    "setting_value TEXT)");
 
+            db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('ENABLE_AUTO_BACKUP', 'false');");
+            db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('LAST_LOCAL_BACKUP_TIME', 'NONE');");
+            db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('MANUAL_BACKUP_DAYS', '7');");
+            db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('AUTO_BACKUP_DAYS', '7');");
+        }
     }
 
     public int insertData(CompanyModel companyModel) {
@@ -691,37 +722,70 @@ public class DataHelper extends SQLiteOpenHelper {
     }
 
 
-    public void deleteCompanyDataByID(int companyId) {
+    public boolean deleteCompanyDataByID(int companyId) {
         SQLiteDatabase db = getWritableDatabase();
 
-        db.delete(company_table, "company_id = ?", new String[]{String.valueOf(companyId)});
+        int recordDeleted = db.delete(company_table, "company_id = ?", new String[]{String.valueOf(companyId)});
+
+        String sql = "SELECT * FROM " + company_table;
+        Cursor cursor = db.rawQuery(sql, null);
+
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+
+                ContentValues contentValues = new ContentValues();
+                contentValues.put("is_default", 1);
+                db.update(company_table, contentValues,
+                        "company_id = ?", new String[]{String.valueOf(cursor.getInt(0))});
+            }
+            else {
+                db.execSQL("INSERT INTO " + company_table+ " (company_name, company_phone_no, company_email, " +
+                        " company_address, is_default, company_img) VALUES ('Khata Buddy', '', '', '', 1, '');");
+            }
+        }
+        else {
+            db.execSQL("INSERT INTO " + company_table+ " (company_name, company_phone_no, company_email, " +
+                    " company_address, is_default, company_img) VALUES ('Khata Buddy', '', '', '', 1, '');");
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
 
         db.close();
+
+
+
+
+        return recordDeleted > 0;
     }
 
-    public void deletePartyDataByID(int partyID) {
+    public boolean deletePartyDataByID(int partyID) {
         SQLiteDatabase db = getWritableDatabase();
 
-        db.delete(party_table, "party_id = ?", new String[]{String.valueOf(partyID)});
+        int recordDeleted = db.delete(party_table, "party_id = ?", new String[]{String.valueOf(partyID)});
 
         db.close();
+        return recordDeleted > 0;
     }
 
-    public void deletePartyTransactionDataById(int partytransactionId) {
+    public boolean deletePartyTransactionDataById(int partytransactionId) {
         SQLiteDatabase db = getWritableDatabase();
 
-        db.delete(party_table, "party_transaction_id = ?", new String[]{String.valueOf(partytransactionId)});
+        int recordDeleted = db.delete(party_transaction_table, "transaction_id = ?", new String[]{String.valueOf(partytransactionId)});
 
         db.close();
+
+        return recordDeleted > 0;
 
     }
 
-    public void deleteCashbookDataById(int cashbookId) {
+    public boolean deleteCashbookDataById(int cashbookId) {
         SQLiteDatabase db = getWritableDatabase();
 
-        db.delete(cashbook_table, "cashbook_id = ?", new String[]{String.valueOf(cashbookId)});
+        int recordDeleted =  db.delete(cashbook_table, "cashbook_id = ?", new String[]{String.valueOf(cashbookId)});
 
         db.close();
+        return recordDeleted > 0;
     }
 
     public CompanyModel getCompanyRecordByID(int companyId) {
@@ -749,6 +813,30 @@ public class DataHelper extends SQLiteOpenHelper {
         return companyModel;
     }
 
+    public CompanyModel getCompanyRecordByDefaultCompany() {
+        CompanyModel companyModel = new CompanyModel();
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT * FROM " + company_table + " WHERE is_default = 1 ";
+
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            companyModel.setCompany_Id(cursor.getInt(0));
+            companyModel.setCompany_Name(cursor.getString(1));
+            companyModel.setCompany_Phone_No(cursor.getString(2));
+            companyModel.setCompany_Email(cursor.getString(3));
+            companyModel.setCompany_Address(cursor.getString(4));
+            companyModel.setIs_default(cursor.getInt(5));
+            companyModel.setCompany_img(cursor.getString(6));
+
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        db.close();
+
+        return companyModel;
+    }
 
     public PartyModel getPartyRecordByID(int partyId) {
         PartyModel partyModel = new PartyModel();
@@ -977,6 +1065,133 @@ public class DataHelper extends SQLiteOpenHelper {
         db.close();
 
         return cashbookModels;
+    }
+
+    public String getPartyNumber(int partyId) {
+        String number = null;
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT party_number FROM " + party_table + " WHERE party_id = " + partyId;
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            number = cursor.getString(0);
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        db.close();
+        return number;
+
+    }
+
+    public boolean isPartyDeletePossible(int partyId) {
+        boolean possible = false;
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT COUNT(*) FROM " + party_transaction_table + " WHERE party_id = " + partyId;
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            possible = cursor.getInt(0) == 0;
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        db.close();
+
+        return possible;
+    }
+
+    public boolean isCompanyDeletePossible(int companyId) {
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT COUNT(*) FROM " + party_table + " WHERE company_id = " + companyId;
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            if (cursor.getInt(0) > 0)
+            {
+                return false;
+            }
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        sql = "SELECT COUNT(*) FROM " + party_transaction_table + " WHERE company_id = " + companyId;
+        cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            if (cursor.getInt(0) > 0)
+            {
+                return false;
+            }
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        sql = "SELECT COUNT(*) FROM " + cashbook_table + " WHERE company_id = " + companyId;
+        cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            if (cursor.getInt(0) > 0)
+            {
+                return false;
+            }
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+        db.close();
+
+        return true;
+    }
+
+    public void setSetting(String setting_name, String value) {
+        SQLiteDatabase db = getWritableDatabase();
+
+        String sql = "SELECT setting_value FROM " + setting_table + " WHERE setting_name = '" + setting_name + "' LIMIT 1";
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor != null) {
+            if (cursor.moveToFirst()) {
+                ContentValues cv = new ContentValues();
+                cv.put("setting_value", value);
+                db.update(setting_table, cv, "setting_name = ?", new String[]{setting_name});
+            } else {
+                ContentValues cv = new ContentValues();
+                cv.put("setting_name", setting_name);
+                cv.put("setting_value", value);
+                db.insert(setting_table, null, cv);
+            }
+
+            if (cursor != null) {
+                cursor.close();
+            }
+        }
+        else {
+            ContentValues cv = new ContentValues();
+            cv.put("setting_name", setting_name);
+            cv.put("setting_value", value);
+            db.insert(setting_table, null, cv);
+        }
+
+
+
+        db.close();
+    }
+
+    public String getSetting(String setting_name) {
+        String returnval = "";
+
+        SQLiteDatabase db = getReadableDatabase();
+        String sql = "SELECT setting_value FROM " + setting_table + " WHERE setting_name = '" + setting_name + "' LIMIT 1";
+        Cursor cursor = db.rawQuery(sql, null);
+        if (cursor.moveToFirst()) {
+            returnval = cursor.getString(0) ;
+        }
+        if (cursor != null) {
+            cursor.close();
+        }
+
+        db.close();
+
+        return  returnval;
     }
 }
 

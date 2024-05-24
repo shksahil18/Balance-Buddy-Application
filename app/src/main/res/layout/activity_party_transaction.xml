@@ -276,28 +276,34 @@
         android:orientation="horizontal"
         android:weightSum="2">
 
-        <Button
+
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
+            android:id="@+id/delete"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="5sp"
+            android:layout_weight="1"
+            android:backgroundTint="@color/red"
+            android:text="Delete"
+            android:visibility="gone"
+            android:textColor="#F6F4F4"
+            android:textSize="18sp"
+            android:layout_marginStart="10sp"/>
+
+        <com.google.android.material.button.MaterialButton
+            style="@style/Widget.Material3.Button"
             android:id="@+id/SUBMIT"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10sp"
-            android:layout_marginEnd="5sp"
             android:layout_weight="1"
             android:backgroundTint="#000"
             android:text="@string/submit2"
-            android:textColor="#F6F4F4" />
-
-        <Button
-            android:id="@+id/VIEW"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:textColor="#F6F4F4"
             android:layout_marginStart="5sp"
             android:layout_marginEnd="10sp"
-            android:layout_weight="1"
-            android:backgroundTint="#000"
-            android:text="@string/view2"
-            android:visibility="gone"
-            android:textColor="#F6F4F4" />
+            android:textSize="18sp"/>
     </LinearLayout>
 
 </RelativeLayout>

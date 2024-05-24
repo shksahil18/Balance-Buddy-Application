@@ -191,7 +191,7 @@ public class Cashbook_Data_Activity extends AppCompatActivity {
 
     }
 
-    private void initToobar()
+    private void  initToobar()
     {
         ActionBar actionBar = getSupportActionBar();
 
@@ -319,7 +319,7 @@ public class Cashbook_Data_Activity extends AppCompatActivity {
                 start_date.getText().toString(), end_date.getText().toString());
         if (cashTotalAmount != null && cashTotalAmount.size() == 2) {
             debitAmt.setText("" + Tools.formatter.format(cashTotalAmount.get(1)));
-            creditAmt.setText("" + Tools.formatter.format(cashTotalAmount.get(0)));
+            creditAmt.setText("" +  Tools.formatter.format (cashTotalAmount.get(0)));
         }
     }
 }

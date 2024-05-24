@@ -19,24 +19,94 @@
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:textSize="14sp"
-                android:text="Auto Backup"
                 android:layout_centerVertical="true"
                 android:layout_marginStart="10sp"
                 android:layout_toLeftOf="@+id/autoBackUp"
-                android:textColor="#000"/>
+                android:text="Auto Backup"
+                android:textColor="#000"
+                android:textSize="14sp" />
 
-           <Switch
-               android:id="@+id/autoBackUp"
-               android:layout_alignParentRight="true"
-               android:layout_width="wrap_content"
-               android:layout_height="wrap_content"
-               android:paddingStart="10sp"
-               android:layout_marginEnd="10sp"
-               android:layout_centerVertical="true"/>
+            <Switch
+                android:id="@+id/autoBackUp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10sp"
+                android:paddingStart="10sp" />
 
         </RelativeLayout>
 
+        <RelativeLayout
+            android:id="@+id/auto_backup_setting"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+
+            <View
+                android:id="@+id/seperator"
+                android:layout_width="match_parent"
+                android:layout_height="1sp"
+                android:background="@color/primarylight" />
+
+            <RelativeLayout
+
+                android:layout_width="match_parent"
+                android:layout_height="40sp"
+                android:layout_below="@+id/seperator">
+
+
+                <TextView
+                    android:id="@+id/auto_backup_days_text"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10sp"
+                    android:gravity="center"
+                    android:text="Auto Backup Days"
+                    android:textColor="#000" />
+
+                <ImageView
+                    android:id="@+id/auto_minus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/auto_backup_day"
+                    android:src="@drawable/minus" />
+
+                <TextView
+                    android:id="@+id/auto_backup_day"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_toLeftOf="@+id/auto_plus"
+                    android:paddingStart="5sp"
+                    android:paddingEnd="5sp"
+                    android:text="7"
+                    android:textColor="#000" />
+
+                <ImageView
+                    android:id="@+id/auto_plus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10sp"
+                    android:layout_toLeftOf="@+id/auto_days"
+                    android:src="@drawable/plus" />
+
+                <TextView
+                    android:id="@+id/auto_days"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentRight="true"
+                    android:layout_centerVertical="true"
+                    android:layout_marginEnd="10sp"
+                    android:text="days"
+                    android:textColor="#000" />
+
+
+            </RelativeLayout>
+        </RelativeLayout>
 
         <View
             android:layout_width="match_parent"
