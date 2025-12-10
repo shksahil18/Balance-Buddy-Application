@@ -112,6 +112,8 @@ public class CustomerAdapter extends RecyclerView.Adapter<CustomerAdapter.MyView
                     clicklistner.onItemClick(partyModel,position,v, context);
                 }
             });
+
+
         }
 
 

@@ -27,7 +27,7 @@ public class DataHelper extends SQLiteOpenHelper {
     public static String setting_table = "Setting_Table";
 
 
-    public static int database_version = 3;
+    public static int database_version = 4;
 
     public DataHelper(Context context) {
         super(context, dbname, null, database_version);
@@ -54,7 +54,8 @@ public class DataHelper extends SQLiteOpenHelper {
                 "party_email TEXT," +
                 "party_address TEXT," +
                 "party_govid INTEGER," +
-                "company_id INTEGER)";
+                "company_id INTEGER,"+
+                "isPinned  INTEGER )";
         db.execSQL(sql1);
 
         String sql2 = "CREATE TABLE " + party_transaction_table + "(" +
@@ -115,6 +116,13 @@ public class DataHelper extends SQLiteOpenHelper {
             db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('MANUAL_BACKUP_DAYS', '7');");
             db.execSQL("INSERT INTO " + setting_table+ " (setting_name, setting_value) VALUES ('AUTO_BACKUP_DAYS', '7');");
         }
+        if (old_version <= 3)
+        {
+            db.beginTransaction();
+            db.execSQL("ALTER TABLE " + party_table + " ADD COLUMN  isPinned INTEGER default 0");
+            db.setTransactionSuccessful();
+            db.endTransaction();
+        }
     }
 
     public int insertData(CompanyModel companyModel) {
@@ -161,6 +169,7 @@ public class DataHelper extends SQLiteOpenHelper {
         contentValues.put("party_address", partyModel.getParty_Address());
         contentValues.put("party_govid", partyModel.getParty_Govid());
         contentValues.put("company_id", partyModel.getCompanyId());
+        contentValues.put("isPinned",partyModel.isPinned);
 
 
         id=(int)db.insert(party_table, null, contentValues);
@@ -202,7 +211,6 @@ public class DataHelper extends SQLiteOpenHelper {
         db.close();
     }
 
-
     public List<PartyModel> ViewCustomerData() {
         List<PartyModel> partyModels = new ArrayList<>();
 
@@ -218,6 +226,7 @@ public class DataHelper extends SQLiteOpenHelper {
                 " ON p.party_id = c.party_id AND p.company_id = c.company_id " +
                 " WHERE p.party_type = 'Customer' " +
                 " AND p.company_id = (SELECT company_id FROM " + company_table + " WHERE is_default = 1) ";
+               // " ORDER BY p.isPinned DESC, p.name ASC";
 
         Cursor cursor = db.rawQuery(sql1, null);
         cursor.moveToFirst();
@@ -1193,5 +1202,17 @@ public class DataHelper extends SQLiteOpenHelper {
 
         return  returnval;
     }
+
+    public boolean insertPlan(double income, double expense, double investment, String recommendation) {
+        SQLiteDatabase db = this.getWritableDatabase();
+        ContentValues values = new ContentValues();
+        values.put("income", income);
+        values.put("expense", expense);
+        values.put("investment", investment);
+        values.put("recommendation", recommendation);
+        long result = db.insert("financial_plan", null, values);
+        return result != -1;
+    }
+
 }
 

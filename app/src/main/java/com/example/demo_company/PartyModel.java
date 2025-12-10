@@ -22,6 +22,16 @@ public class PartyModel {
     double dAmount;
     int recordCount;
 
+    public Boolean getPinned() {
+        return isPinned;
+    }
+
+    public void setPinned(Boolean pinned) {
+        isPinned = pinned;
+    }
+
+    Boolean isPinned;
+
     public int getCompanyId() {
         return CompanyId;
     }

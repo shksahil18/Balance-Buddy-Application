@@ -66,8 +66,7 @@ public class SupplierFragment extends Fragment {
     private DashboardActivity.FragmentRefreshListener fragmentRefreshListener;
 
 
-    public SupplierFragment(DataHelper database) {
-        this.database = database;
+    public SupplierFragment() {
     }
 
 
@@ -80,7 +79,7 @@ public class SupplierFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-
+        this.database = new DataHelper(getContext());
         partyModels = new ArrayList<>();
         ViewGroup view = (ViewGroup) inflater.inflate(R.layout.fragment_supplier, container, false);
         supplierRecyclerView  = view.findViewById(R.id.supplier_recyclerview);

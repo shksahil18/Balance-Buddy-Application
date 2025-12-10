@@ -10,8 +10,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBarDrawerToggle;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.appcompat.app.AppCompatDelegate;
 import androidx.appcompat.widget.Toolbar;
 import androidx.core.view.GravityCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
@@ -23,8 +23,8 @@ import androidx.viewpager2.widget.ViewPager2;
 import android.app.Activity;
 import android.app.Dialog;
 import android.app.ProgressDialog;
-import android.content.DialogInterface;
 import android.content.Intent;
+import android.content.SharedPreferences;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
@@ -33,8 +33,8 @@ import android.util.Log;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
+import android.widget.CompoundButton;
 import android.widget.ImageView;
-import android.widget.PopupMenu;
 import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -46,6 +46,8 @@ import com.example.demo_company.PrefManager;
 import com.example.demo_company.R;
 import com.example.khatabuddy.Adapters.CompanyAdapter;
 import com.example.khatabuddy.Adapters.ViewPagerAdapter;
+import com.example.khatabuddy.Util.AddBankAccountActivity;
+//import com.example.khatabuddy.Util.CustomPlanActivity;
 import com.example.khatabuddy.Util.DriveServiceHelper;
 import com.example.khatabuddy.Util.Tools;
 import com.example.khatabuddy.Util.Utils;
@@ -86,12 +88,14 @@ import java.util.Collection;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
-import java.util.concurrent.Executor;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-public class DashboardActivity extends AppCompatActivity  implements NavigationView.OnNavigationItemSelectedListener{
+import androidx.appcompat.widget.SwitchCompat;
+import com.google.android.material.navigation.NavigationView;
 
+
+public class DashboardActivity extends AppCompatActivity implements NavigationView.OnNavigationItemSelectedListener {
     TabLayout tab_layout;
     ViewPager2 view_pager;
     String[] fragmentsTitles = new String[]{"Customer", "Supplier", "Cashbook"};
@@ -102,8 +106,8 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
 
     TextView SignIn, companyNameHeader;
 
+    SwitchCompat nightmode_switch;
     GoogleSignInClient googleSignInClient;
-
 
     Toolbar toolbar;
     RelativeLayout companyRl;
@@ -118,6 +122,11 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
 
     Fragment customerFragment, supplierFragment, cashbookFragment;
 
+    private DrawerLayout drawerLayout;
+    private NavigationView navigationView;
+    private ActionBarDrawerToggle toggle;
+
+
     public FragmentRefreshListener getFragmentRefreshListener() {
         return fragmentRefreshListener;
     }
@@ -131,6 +140,8 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
     Drive googleDriveService;
     private DriveServiceHelper mDriveServiceHelper;
     ProgressDialog progress;
+
+    boolean isNightMode = false;
 
 
     @Override
@@ -148,12 +159,20 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
             intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
             startActivity(intent);
 
+        }else if(id == R.id.Payment){
+            Intent intent = new Intent(DashboardActivity.this, AddBankAccountActivity.class);
+            intent.setFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP);
+            startActivity(intent);
         }
 
-
-        DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
-        drawer.closeDrawer(GravityCompat.START);
+        drawerLayout.closeDrawer(GravityCompat.START);
         return true;
+
+
+
+        //DrawerLayout drawer = (DrawerLayout) findViewById(R.id.drawer_layout);
+        //drawer.closeDrawer(GravityCompat.START);
+        //return true;
     }
 
     public interface FragmentRefreshListener{
@@ -162,8 +181,20 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
+
         super.onCreate(savedInstanceState);
+
+       // SharedPreferences prefs = getSharedPreferences("settings", MODE_PRIVATE);
+        //boolean darkModeOn = prefs.getBoolean("dark_mode", false);
+
+
         setContentView(R.layout.activity_dashboard);
+
+
+
+
+
+
         database = new DataHelper(this);
         manager = new PrefManager(DashboardActivity.this);
 
@@ -171,18 +202,64 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         account = GoogleSignIn.getLastSignedInAccount(DashboardActivity.this);
         initToolbar();
 
+
+        Log.d("========>> ", "===========>> :: AppCompatDelegate.getDefaultNightMode() :: " + AppCompatDelegate.getDefaultNightMode());
+        if (AppCompatDelegate.getDefaultNightMode() == AppCompatDelegate.MODE_NIGHT_YES)
+        {
+            isNightMode = true;
+            nightmode_switch.setOnCheckedChangeListener(null);
+            nightmode_switch.setChecked(true);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            nightmode_switch.setOnCheckedChangeListener(changeListener);
+        }
+        else {
+            isNightMode = false;
+            nightmode_switch.setOnCheckedChangeListener(null);
+            nightmode_switch.setChecked(false);
+            AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            nightmode_switch.setOnCheckedChangeListener(changeListener);
+        }
         tab_layout = findViewById(R.id.tab_layout);
         view_pager = findViewById(R.id.view_pager);
 
-        customerFragment = new CustomerFragment(database);
-        supplierFragment = new SupplierFragment(database);
-        cashbookFragment = new CashbookFragment(database);
+        customerFragment = new CustomerFragment();
+        supplierFragment = new SupplierFragment();
+        cashbookFragment = new CashbookFragment();
 
         viewPagerAdapter = new ViewPagerAdapter(this);
         viewPagerAdapter.addFragment(customerFragment);
         viewPagerAdapter.addFragment(supplierFragment);
         viewPagerAdapter.addFragment(cashbookFragment);
         view_pager.setAdapter(viewPagerAdapter);
+
+        drawerLayout = findViewById(R.id.drawer_layout);
+        navigationView = findViewById(R.id.nav_view);
+
+       // NavigationView navigationView = findViewById(R.id.nav_view);
+        //View headerView = navigationView.getHeaderView(0);
+        //darkModeSwitch = headerView.findViewById(R.id.darkModeSwitch);
+
+        //darkModeSwitch.setChecked(nightMode);
+
+//        darkModeSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
+//            SharedPreferences.Editor editor = sharedPreferences.edit();
+//            if (isChecked) {
+//                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+//                editor.putBoolean("NightMode", true);
+//            } else {
+//                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+//                editor.putBoolean("NightMode", false);
+//            }
+//            editor.apply();
+//        });
+     //   toggle = new ActionBarDrawerToggle(this, drawerLayout, R.string.navigation_drawer_open, R.string.navigation_drawer_close);
+       // drawerLayout.addDrawerListener(toggle);
+        //toggle.syncState();
+
+        //getSupportActionBar().setDisplayHomeAsUpEnabled(true);
+        //navigationView.setNavigationItemSelectedListener(this);
+
+
 
         new TabLayoutMediator(tab_layout, view_pager,
                 new TabLayoutMediator.TabConfigurationStrategy() {
@@ -202,7 +279,10 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         });
 
 
+
+
     }
+
 
     private void initToolbar()
     {
@@ -227,6 +307,7 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
         View header = nav_view.getHeaderView(0);
         SignIn = header.findViewById(R.id.SignIn);
         companyNameHeader = header.findViewById(R.id.companyNameHeader);
+        nightmode_switch = header.findViewById(R.id.nightmode_switch);
         RelativeLayout companyEdit = header.findViewById(R.id.companyEdit);
         ImageView userImage = header.findViewById(R.id.userImage);
         TextView userName = header.findViewById(R.id.userName);
@@ -299,7 +380,29 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
             }
         });
 
+
+
+
+
+        nightmode_switch.setOnCheckedChangeListener(changeListener);
+
     }
+
+
+    CompoundButton.OnCheckedChangeListener changeListener = new CompoundButton.OnCheckedChangeListener() {
+        @Override
+        public void onCheckedChanged(CompoundButton buttonView, boolean isChecked) {
+            if (isChecked)
+            {
+                isNightMode = true;
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_YES);
+            }
+            else {
+                isNightMode = false;
+                AppCompatDelegate.setDefaultNightMode(AppCompatDelegate.MODE_NIGHT_NO);
+            }
+        }
+    };
 
     protected void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
         super.onActivityResult(requestCode, resultCode, data);
@@ -513,6 +616,7 @@ public class DashboardActivity extends AppCompatActivity  implements NavigationV
     {
 
         if(getFragmentRefreshListener()!=null){
+
             getFragmentRefreshListener().onRefresh();
         }
     }

@@ -66,9 +66,9 @@ public class CashbookFragment extends Fragment {
     private DashboardActivity.FragmentRefreshListener fragmentRefreshListener;
 
 
-    public CashbookFragment(DataHelper database) {
+    public CashbookFragment() {
 
-        this.database = database;
+//        this.database = database;
 
     }
 
@@ -82,6 +82,7 @@ public class CashbookFragment extends Fragment {
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
+        this.database = new DataHelper(getContext());
         ViewGroup view = (ViewGroup) inflater.inflate(R.layout.fragment_cashbook, container, false);
         cashbookModels = new ArrayList<>();
         cashbookRecyclerView = view.findViewById(R.id.cashbook_recyclerView);

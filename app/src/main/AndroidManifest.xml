@@ -7,7 +7,9 @@
     <uses-permission android:name="android.permission.MANAGE_ACCOUNTS" />
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
-    <queries> <package android:name="com.whatsapp" /> </queries>
+    <queries>
+        <package android:name="com.whatsapp" />
+    </queries>
 
     <application
         android:name=".ApplicationClass"
@@ -20,6 +22,19 @@
         android:supportsRtl="true"
         android:theme="@style/activity_theme"
         tools:targetApi="31">
+        <activity
+            android:name="com.example.khatabuddy.Util.AddBankAccountActivity"
+            android:exported="false" />
+<!--        <activity-->
+<!--            android:name="com.example.khatabuddy.Util.CustomPlanActivity"-->
+<!--            android:exported="false" /> &lt;!&ndash; <activity &ndash;&gt;-->
+        <!-- android:name="com.example.khatabuddy.Financial_Activity" -->
+        <!-- android:exported="false" /> &lt;!&ndash; <activity &ndash;&gt; -->
+        <!-- android:name=".FinancialPlanActivity" -->
+        <!-- android:exported="false" /> -->
+        <!-- <activity -->
+        <!-- android:name="com.example.khatabuddy.Util.FinanacialPlanActivity" -->
+        <!-- android:exported="false" /> -->
         <activity
             android:name="com.example.khatabuddy.Cashbook_Data_Activity"
             android:exported="false" />
@@ -60,45 +75,41 @@
 
             <!-- <category android:name="android.intent.category.LAUNCHER" /> -->
             <!-- </intent-filter> -->
-        </activity>
-<!--        <activity-->
-<!--            android:name=".MainActivity"-->
-<!--            android:exported="true"-->
-<!--            android:label="@string/title_activity_main"-->
-<!--            android:theme="@style/Theme.TryonBillApp" />-->
-<!--        <activity-->
-<!--            android:name=".SearchActivity"-->
-<!--            android:exported="false" />-->
+        </activity> <!-- <activity -->
+        <!-- android:name=".MainActivity" -->
+        <!-- android:exported="true" -->
+        <!-- android:label="@string/title_activity_main" -->
+        <!-- android:theme="@style/Theme.TryonBillApp" /> -->
+        <!-- <activity -->
+        <!-- android:name=".SearchActivity" -->
+        <!-- android:exported="false" /> -->
         <activity
             android:name=".P_Transaction_Recycler_Activity"
-            android:exported="true" />
-<!--        <activity-->
-<!--            android:name=".Cashbook_Recycler_Activity"-->
-<!--            android:exported="false"-->
-<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+            android:exported="true" /> <!-- <activity -->
+        <!-- android:name=".Cashbook_Recycler_Activity" -->
+        <!-- android:exported="false" -->
+        <!-- android:theme="@style/Theme.Material3.DayNight.NoActionBar" /> -->
         <activity
             android:name=".Cashbook_Activity"
             android:exported="false" />
         <activity
             android:name=".Party_Transaction_Activity"
-            android:exported="false" />
-<!--        <activity-->
-<!--            android:name=".Main_Activity_2"-->
-<!--            android:exported="true" />-->
-<!--        <activity-->
-<!--            android:name=".Recycler_View_Activity"-->
-<!--            android:exported="false"-->
-<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+            android:exported="false" /> <!-- <activity -->
+        <!-- android:name=".Main_Activity_2" -->
+        <!-- android:exported="true" /> -->
+        <!-- <activity -->
+        <!-- android:name=".Recycler_View_Activity" -->
+        <!-- android:exported="false" -->
+        <!-- android:theme="@style/Theme.Material3.DayNight.NoActionBar" /> -->
         <activity
             android:name=".Party_Form_Activity"
-            android:exported="true" />
-<!--        <activity-->
-<!--            android:name=".Recycler_Activity"-->
-<!--            android:exported="false"-->
-<!--            android:theme="@style/Theme.Material3.DayNight.NoActionBar" />-->
+            android:exported="true" /> <!-- <activity -->
+        <!-- android:name=".Recycler_Activity" -->
+        <!-- android:exported="false" -->
+        <!-- android:theme="@style/Theme.Material3.DayNight.NoActionBar" /> -->
         <activity
             android:name=".Comapny_Form_Activity"
-            android:exported="false"/>
+            android:exported="false" />
 
         <provider
             android:name="androidx.core.content.FileProvider"

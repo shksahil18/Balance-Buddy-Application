@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="colorPrimary">#1D74F5</color>
+
+    <color name="app_bar_color">#045CDD</color>
+
+    <color name="teal_700">#FF018786</color>
+    <color name="primary">#FF018786</color>
+    <color name="primarylight">#81444444</color>
+    <color name="tab_text">#A1A1A1</color>
+    <color name="red">#F44336</color>
+    <color name="green">#43A146</color>
+    <color name="screen_background">#2DADA1</color>
+    <color name="primarydark">#DC277A7A</color>
+    <color name="test">#BCCACA</color>
+    <color name="tab_deactive">#004C4C</color>
+    <color name="status_bar">#027372</color>
+    <color name="add_items_grey">#000</color>
+    <color name="grey">#3c3c3c</color>
+
+</resources>

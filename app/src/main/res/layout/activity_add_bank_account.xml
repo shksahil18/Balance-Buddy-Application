@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+
+
+
+    <LinearLayout
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:visibility="visible">
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/bank_account"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="Add Bank Account">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_Bank_Account"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/bank_name"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="Add Bank Name">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_Bank_name"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/oepningbalance"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="Opening Balance">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_OpeningBalance"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            android:id="@+id/date"
+            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5sp"
+            android:layout_marginEnd="10sp"
+            android:layout_marginStart="10sp"
+            android:hint="Date">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/Et_Date"
+                android:clickable="false"
+                android:focusable="false"
+                android:drawableEnd="@drawable/ic_baseline_calendar_today_20"
+                android:fontFamily="@font/product_sans_regular"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content" />
+
+        </com.google.android.material.textfield.TextInputLayout>
+
+<!--        <com.google.android.material.textfield.TextInputLayout-->
+<!--            android:id="@+id/qr_invoice"-->
+<!--            style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"-->
+<!--            android:layout_width="match_parent"-->
+<!--            android:layout_height="wrap_content"-->
+<!--            android:layout_marginTop="5sp"-->
+<!--            android:layout_marginEnd="10sp"-->
+<!--            android:layout_marginStart="10sp"-->
+<!--            android:hint="">-->
+<!--            <com.google.android.material.textfield.TextInputEditText-->
+<!--                android:id="@+id/Et_QR_Invoice"-->
+<!--                android:clickable="false"-->
+<!--                android:focusable="false"-->
+<!--                android:drawableEnd="@drawable/ic_baseline_calendar_today_20"-->
+<!--                android:fontFamily="@font/product_sans_regular"-->
+<!--                android:layout_width="match_parent"-->
+<!--                android:layout_height="wrap_content" />-->
+
+<!--        </com.google.android.material.textfield.TextInputLayout>-->
+
+
+        <RelativeLayout
+            android:id="@+id/QR_Query"
+            android:layout_width="match_parent"
+            android:layout_height="40sp"
+            android:layout_marginTop="5sp"
+            android:layout_marginStart="10sp"
+            android:layout_marginEnd="10sp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10sp"
+                android:layout_toLeftOf="@+id/Upi_Qr_Code"
+                android:text="Print UPI QR Code on invoices "
+                android:textColor="#000"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/Upi_Qr_Code"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10sp"
+                android:paddingStart="10sp" />
+
+        </RelativeLayout>
+
+        <RelativeLayout
+            android:id="@+id/Bank_Layout"
+            android:layout_width="match_parent"
+            android:layout_height="40sp"
+            android:layout_marginTop="5sp"
+            android:layout_marginStart="10sp"
+            android:layout_marginEnd="10sp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_centerVertical="true"
+                android:layout_marginStart="10sp"
+                android:layout_toLeftOf="@+id/Bank_Acc_Details"
+                android:text="Print this Bank Account Details on invoices"
+                android:textColor="#000"
+                android:textSize="14sp" />
+
+            <Switch
+                android:id="@+id/Bank_Acc_Details"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_alignParentRight="true"
+                android:layout_centerVertical="true"
+                android:layout_marginEnd="10sp"
+                android:paddingStart="10sp" />
+
+        </RelativeLayout>
+
+
+        <LinearLayout
+            android:orientation="horizontal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="end">
+
+            <Button
+                android:id="@+id/btn_Cancel"
+                android:text="Cancel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                />
+
+            <Button
+                android:id="@+id/btn_Save"
+                android:text="Save"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="10dp"/>
+        </LinearLayout>
+
+        <ImageView
+            android:id="@+id/payment_qr"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:layout_marginStart="40sp"
+            android:layout_marginEnd="40sp"/>
+
+    </LinearLayout>
+</RelativeLayout>

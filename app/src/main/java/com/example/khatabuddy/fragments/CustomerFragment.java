@@ -78,8 +78,10 @@ public class CustomerFragment extends Fragment {
     PrintReport printReport;
 
     NumberFormat nf;
-    public CustomerFragment(DataHelper database) {
-        this.database = database;
+
+
+    public CustomerFragment() {
+//        this.database = database;
     }
 
 
@@ -93,7 +95,7 @@ public class CustomerFragment extends Fragment {
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         Log.d("=======>>>", "FRAGMENT CALL :: " );
-
+        this.database = new DataHelper(getContext());
         nf = NumberFormat.getInstance(new Locale("en", "IN"));
         nf.setMaximumFractionDigits(2);
         partyModels = new ArrayList<>();

@@ -14,5 +14,18 @@
             android:icon="@drawable/ic_settings"
             android:title="Setting" />
 
+        <item
+            android:id="@+id/Payment"
+            android:icon="@drawable/ic_plan"
+            android:title="Bank" />
+
+
+
+
+
+
+
     </group>
+
+
 </menu>
